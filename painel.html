@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Painel do portfólio – SAMIDIGII</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=8">
 <link rel="stylesheet" href="dados/cores.css">
 <style>
 .topo{background:var(--azul);color:var(--no-azul)}.topo .dentro{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
@@ -35,6 +35,13 @@ form{display:grid;gap:18px}
 @media(max-width:520px){#abas button{padding:8px 10px;font-size:16px}}
 .cor{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:end}.cor input[type=color]{padding:3px;cursor:pointer}.cor small{grid-column:1/-1;font-size:14px;margin-top:4px}
 #amostra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#amostra div{padding:22px 14px;font-weight:700;overflow-wrap:anywhere}@media(max-width:560px){#amostra{grid-template-columns:1fr 1fr}}
+#t-visitas>*+*,#v-dados>*+*{margin-top:22px}.erro-v{background:#B00015;color:#fff;padding:12px 16px;max-width:none}
+#v-num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2px solid var(--tinta)}#v-num div{padding:16px 18px;border-left:2px solid var(--linha)}#v-num div:first-child{border:0;background:var(--azul);color:var(--no-azul)}#v-num span{display:block;font-weight:600;font-size:15px}#v-num b{font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em}
+#v-per [aria-pressed=true]{background:var(--tinta);color:#fff}#v-res{font-weight:600;font-size:18px}
+#v-graf{display:flex;gap:2px;align-items:flex-end;border-bottom:0;height:190px}.col{flex:1;display:grid;grid-template-rows:1fr auto 24px;justify-items:center;height:100%;cursor:default}.col i{align-self:end;font-style:normal;font-size:14px;font-weight:600}.col u{display:block;width:100%;max-width:24px;background:#018BE0;border-radius:4px 4px 0 0}.col small{border-top:1px solid var(--linha);width:calc(100% + 2px);text-align:center;font-size:13px;white-space:nowrap;padding-top:3px;overflow:visible;display:grid;justify-items:center}.col:hover u,.col:focus-visible u{background:#0169AA}#v-dica{font-size:15px;margin-top:6px!important}
+.v-cab{margin-bottom:0;align-items:center}.v-cab div{align-items:center}#v-lista{list-style:none;margin:12px 0 0!important;padding:0;border-top:2px solid var(--tinta)}#v-lista li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,1.4fr) auto;gap:6px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}#v-lista small{display:block;font-size:14px;color:#44586D}#v-lista b,#v-lista span{overflow-wrap:anywhere}#v-lista b{font-size:17px}
+.v-op p{font-size:15px}.v-op fieldset{align-content:start}#v-liga ol{display:grid;gap:10px;padding-left:1.3em;max-width:760px}#v-liga form{max-width:640px;margin-top:20px}
+@media(max-width:760px){#v-num{grid-template-columns:1fr 1fr}#v-num div:first-child{grid-column:1/-1}#v-num div{border-top:2px solid var(--linha)}#v-num div:nth-child(even){border-left:0}#v-lista li{grid-template-columns:minmax(0,1fr) auto}#v-lista li>div{grid-column:1/-1}#v-lista li button{grid-column:2}}
 main.largo{width:calc(100% - 32px);padding-block:16px 24px}
 #oficina{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;align-items:start}
 .lado{max-height:calc(100dvh - 32px);overflow-y:auto;position:sticky;top:16px;padding:0 6px 20px 2px;display:grid;gap:18px;align-content:start}
@@ -46,7 +53,10 @@ main.largo{width:calc(100% - 32px);padding-block:16px 24px}
 .grupo{display:flex}.grupo>*{min-width:44px;min-height:44px;display:grid;place-items:center;border:2px solid var(--tinta);margin-left:-2px;background:#fff;color:var(--tinta);font:700 15px Inter,sans-serif;padding:0 10px}.grupo button{cursor:pointer}.grupo button:hover{background:var(--tinta);color:#fff}.grupo button:disabled{opacity:.4;cursor:default}#z-menos,#z-mais{font-size:22px}output{min-width:64px}
 #palco{height:calc(100dvh - 120px);min-height:360px;overflow:auto;background:#C9D3DC;overscroll-behavior:contain;outline-offset:-3px}#folha{position:relative;margin:0 auto;background:#fff}
 #quadro{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}#capa-p{position:absolute;inset:0;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.cx{position:absolute;pointer-events:none;outline:2px solid #FF00B8;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.65)}.cx.on{pointer-events:auto;cursor:move;touch-action:none;background:rgba(255,0,184,.08)}.cx.pre{outline:2px dashed #FF00B8}.guia{position:absolute;background:#FF00B8;pointer-events:none}.laco{position:absolute;border:1.5px solid #7A00FF;background:rgba(122,0,255,.12);pointer-events:none}
+.cx{position:absolute;pointer-events:none;outline:2px solid #FF00B8;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.65)}.cx.on{pointer-events:auto;cursor:move;touch-action:none;background:rgba(255,0,184,.08)}.cx.on.invis{outline:0;background:none;box-shadow:none}.cx.pre{outline:2px dashed #FF00B8}.girado{position:absolute;pointer-events:none;outline:2px solid #FF00B8;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.65)}.alca{position:absolute;pointer-events:auto;touch-action:none;width:16px;height:16px;margin:-8px;background:#fff;border:3px solid #FF00B8}.alca::after{content:"";position:absolute;inset:-12px}.alca.gira{border-radius:50%;width:20px;height:20px;margin:-10px;cursor:grab;background:#FF00B8;border-color:#fff;box-shadow:0 0 0 2px #FF00B8}
+.med{position:absolute;pointer-events:none;background:#FF00B8;color:#fff;font:700 12px/1 Inter,sans-serif;padding:3px 5px;transform:translate(-50%,-50%);white-space:nowrap}.faixa{position:absolute;background:rgba(1,139,224,.28);pointer-events:none}.blc{position:absolute;outline:2px dashed #018BE0;pointer-events:none}.pux{position:absolute;pointer-events:auto;touch-action:none;background:#018BE0;box-shadow:0 0 0 1px #fff}.pux::after{content:"";position:absolute;inset:-10px}.pux.v{height:5px;margin-top:-2px;cursor:ns-resize}.pux.h{width:5px;margin-left:-2px;cursor:ew-resize}
+#o-margens[aria-pressed=true]{background:#018BE0;color:#fff}.num{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;align-items:end}.num label{grid-column:1/-1}.num input[type=range]{min-height:36px;margin:0;padding:0;border:0;accent-color:#018BE0}.num input[type=number]{margin:0;min-height:44px;padding:6px 8px}.alin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alin .bt{width:100%}
+.guia{position:absolute;background:#FF00B8;pointer-events:none}.laco{position:absolute;border:1.5px solid #7A00FF;background:rgba(122,0,255,.12);pointer-events:none}
 @media(max-width:900px){#oficina{grid-template-columns:minmax(0,1fr)}.previa{order:-1;position:static}.lado{position:static;max-height:none;overflow:visible}#palco{height:56dvh}.ferr{gap:6px 8px;padding:6px}.ferr label{font-size:14px;gap:5px}.grupo>*{padding:0 8px;font-size:14px}.salva{top:0}}
 @media(pointer:coarse){#so-mouse{display:none!important}}
 fieldset{border:0;border-top:2px solid var(--tinta);margin:14px 0 0;padding:18px 0 0;display:grid;gap:16px}legend{font-weight:800;font-size:21px;padding:0 12px 0 0}#oficina textarea{min-height:52px;field-sizing:content}
@@ -126,7 +136,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 <symbol id="marca" viewBox="0 0 562.584 380"><use href="#logo" width="562.584" height="466.707"/></symbol>
 </defs></svg>
 <header class="topo"><div class="dentro"><svg aria-hidden="true"><use href="#logo"/></svg><h1>Painel do portfólio</h1><div class="acoes"><a class="bt p" href="index.html#portfolio">Ver site</a><button class="bt p" id="sair" type="button" hidden>Sair</button></div></div></header>
-<nav id="abas" aria-label="Áreas do painel" hidden><div class="dentro"><button type="button" data-aba="t-lista">Trabalhos</button><button type="button" data-aba="t-textos">Editor visual</button><button type="button" data-aba="t-cores">Cores</button><button type="button" data-aba="t-contatos">Contatos</button></div></nav>
+<nav id="abas" aria-label="Áreas do painel" hidden><div class="dentro"><button type="button" data-aba="t-lista">Trabalhos</button><button type="button" data-aba="t-textos">Editor visual</button><button type="button" data-aba="t-cores">Cores</button><button type="button" data-aba="t-visitas">Visitas</button><button type="button" data-aba="t-contatos">Contatos</button></div></nav>
 <div id="aviso" role="status" hidden></div>
 <main class="dentro">
 <form id="entrar">
@@ -186,7 +196,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 <div id="t-textos">
   <div id="sel"></div>
   <details id="todos"><summary>Lista de todos os textos</summary><p style="font-size:15px;margin:10px 0">Para acrescentar experiência, habilidade ou formação, preencha um campo livre. Campo vazio volta ao original e um traço (-) esconde o texto.</p><div id="textos"></div></details>
-  <details><summary>Como usar</summary><ul class="ajuda"><li>Clique em um texto para selecionar. Dois cliques para editar.</li><li>Arraste para mover. As setas do teclado movem aos poucos; com Shift, mais rápido.</li><li>Para pegar vários, segure Ctrl ou Shift e clique, ou arraste uma área vazia com o mouse.</li><li>Zoom: roda do mouse ou dois dedos no celular. Shift + roda rola a página. O botão do meio do mouse arrasta a tela.</li><li>No celular, toque no texto para selecionar e depois arraste.</li><li>As posições do Computador e do Celular são separadas.</li></ul></details>
+  <details><summary>Como usar</summary><ul class="ajuda"><li>Clique em um texto, botão ou foto para selecionar. Dois cliques editam o texto ou trocam a foto.</li><li>Arraste para mover. As setas do teclado movem aos poucos; com Shift, mais rápido.</li><li>Puxe o círculo acima da seleção para girar em qualquer ângulo. Com Shift, gira de 15 em 15 graus.</li><li>Puxe um canto da seleção para aumentar ou diminuir.</li><li>As linhas rosa mostram quando algo ficou alinhado ou com o mesmo espaço. Segure Alt para soltar livre.</li><li>Botão Margens: clique em uma parte da página e puxe as linhas azuis.</li><li>Para pegar vários, segure Ctrl ou Shift e clique, ou arraste uma área vazia com o mouse.</li><li>Zoom: roda do mouse ou dois dedos no celular. Shift + roda rola a página. O botão do meio arrasta a tela.</li><li>No celular, toque para selecionar e depois arraste.</li><li>Os ajustes do Computador e do Celular são separados, menos textos, fotos e cores.</li></ul></details>
 </div>
 </div>
 <div class="previa">
@@ -195,11 +205,53 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
     <label>Tela<select id="o-tela"><option value="1280">Computador</option><option value="390">Celular</option></select></label>
     <div class="grupo"><button type="button" id="z-menos" aria-label="Diminuir zoom">−</button><output id="z-val">100%</output><button type="button" id="z-mais" aria-label="Aumentar zoom">+</button><button type="button" id="z-ajusta">Ajustar</button></div>
     <div class="grupo"><button type="button" id="o-desfaz">Desfazer</button><button type="button" id="o-refaz">Refazer</button></div>
+    <div class="grupo"><button type="button" id="o-margens" aria-pressed="false">Margens</button></div>
+    <label class="check"><input type="checkbox" id="o-guias" checked>Guias inteligentes</label>
     <label class="check"><input type="checkbox" id="o-varios">Selecionar vários</label>
     <label class="check" id="so-mouse"><input type="checkbox" id="o-roda" checked>Roda do mouse dá zoom</label>
   </div>
   <div id="palco" tabindex="0" aria-label="Prévia do site. Clique em um texto para selecionar."><div id="folha"><iframe id="quadro" title="Prévia do site" tabindex="-1" scrolling="no"></iframe><div id="capa-p"></div></div></div>
 </div>
+</section>
+
+<section id="t-visitas" hidden>
+  <h2>Visitas do site</h2>
+  <p class="erro-v" id="v-falha" role="status" hidden></p>
+  <div id="v-dados" hidden>
+    <div id="v-num"></div>
+    <details id="v-conf"><summary>Avisos com som, e-mail e links para empresas</summary>
+    <div class="dois v-op">
+      <fieldset><legend>Avisos</legend>
+        <label class="check"><input type="checkbox" id="v-aviso">Avisar quando chegar uma visita</label>
+        <label class="check"><input type="checkbox" id="v-som">Tocar som no aviso</label>
+        <div><button type="button" class="bt vazado p" id="v-teste">Testar som</button></div>
+        <p id="v-perm"></p>
+        <label class="check"><input type="checkbox" id="v-email">Avisar por e-mail, mesmo com o painel fechado</label>
+      </fieldset>
+      <fieldset><legend>Saber quem visitou</legend>
+        <p>Nenhum site descobre o nome de quem só visita. Você pode saber de dois jeitos:</p>
+        <label class="check"><input type="checkbox" id="v-convite">Convidar o visitante a dizer nome e empresa</label>
+        <label>Criar um link para uma empresa<input id="v-empresa" maxlength="80" placeholder="Nome da empresa"></label>
+        <div class="junta"><label>Link<input id="v-url" readonly></label><button type="button" class="bt vazado" id="v-copia">Copiar</button></div>
+        <p>Quando alguém abrir esse link, a visita aparece com o nome da empresa.</p>
+      </fieldset>
+    </div>
+    </details>
+    <div class="acoes" id="v-per" role="group" aria-label="Período"><button type="button" class="bt vazado p" data-p="h">Hoje</button><button type="button" class="bt vazado p" data-p="7">7 dias</button><button type="button" class="bt vazado p" data-p="30">30 dias</button><button type="button" class="bt vazado p" data-p="a">Este ano</button><button type="button" class="bt vazado p" data-p="t">Todos os anos</button></div>
+    <p id="v-res"></p>
+    <div id="v-graf" role="group" aria-label="Visitas por período"></div><p id="v-dica" role="status">Passe o mouse ou toque em uma barra para ver o número.</p>
+    <div class="barra v-cab"><h3>Quem visitou</h3><div><label class="check"><input type="checkbox" id="v-so">Só com nome, empresa ou link</label><button type="button" class="bt vazado p" id="v-csv">Baixar planilha (CSV)</button></div></div>
+    <ul id="v-lista"></ul><button type="button" class="bt vazado" id="v-mais" hidden>Mostrar mais</button>
+  </div>
+  <details id="v-liga"><summary id="v-tit">Ligar a contagem de visitas</summary>
+    <ol><li>Abra uma <a href="https://sheets.new" target="_blank" rel="noopener noreferrer">planilha nova no Google</a> e dê o nome “Visitas do portfólio”.</li>
+    <li>Na planilha, clique em Extensões e em Apps Script. Apague o que estiver lá.</li>
+    <li><button type="button" class="bt p" id="v-codigo">Copiar o código</button> Cole no Apps Script e salve (Ctrl + S).</li>
+    <li>No alto, escolha a função “configurar”, clique em Executar e autorize com a sua conta.</li>
+    <li>No Registro de execução, copie o código de leitura.</li>
+    <li>Clique em Implantar, Nova implantação, tipo “App da Web”. Em “Executar como”, escolha Eu. Em “Quem pode acessar”, escolha Qualquer pessoa. Clique em Implantar e copie o endereço que termina em /exec.</li></ol>
+    <form id="v-form"><label>Endereço do App da Web<input id="v-end" type="url" required placeholder="https://script.google.com/macros/s/…/exec"></label><label>Código de leitura<input id="v-chave" type="password" required autocomplete="off"></label><div><button class="bt">Testar e ligar</button></div></form>
+  </details>
 </section>
 
 <form id="t-contatos" hidden>
@@ -213,9 +265,10 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 </form>
 </main>
 <dialog id="conf"><h2>Excluir trabalho?</h2><p id="conf-t"></p><div class="acoes"><button class="bt perigo" id="conf-s" type="button">Excluir</button><button class="bt vazado" id="conf-n" type="button">Manter</button></div></dialog>
-<script src="comum.js?v=5"></script>
-<script src="servicos.js?v=5"></script>
-<script src="painel.js?v=5"></script>
-<script src="editor.js?v=5"></script>
+<script src="comum.js?v=8"></script>
+<script src="servicos.js?v=8"></script>
+<script src="painel.js?v=8"></script>
+<script src="editor.js?v=8"></script>
+<script src="painel-visitas.js?v=8"></script>
 </body>
 </html>

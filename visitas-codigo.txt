@@ -1,0 +1,110 @@
+// Visitas do portfólio SAMIDIGII. Cole este código em Extensões > Apps Script de uma planilha sua.
+// Depois execute "configurar" uma vez e publique em Implantar > Nova implantação > App da Web.
+const ABA = 'Visitas';
+const COLUNAS = ['sessao', 'visitante', 'inicio', 'ultimo', 'segundos', 'paginas', 'aparelho', 'navegador', 'idioma', 'fuso', 'origem', 'link', 'nome', 'empresa'];
+
+function configurar() {
+  const p = PropertiesService.getScriptProperties(), ss = SpreadsheetApp.getActiveSpreadsheet();
+  let aba = ss.getSheetByName(ABA);
+  if (!aba) {
+    aba = ss.insertSheet(ABA);
+    aba.getRange(1, 1, 1, COLUNAS.length).setValues([COLUNAS]).setFontWeight('bold');
+    aba.setFrozenRows(1);
+    aba.getRange('A:B').setNumberFormat('@');
+    aba.getRange('C:D').setNumberFormat('dd/mm/yyyy hh:mm:ss');
+    aba.getRange('F:N').setNumberFormat('@');
+  }
+  if (!p.getProperty('codigo')) p.setProperty('codigo', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40));
+  p.setProperty('dono', Session.getEffectiveUser().getEmail());
+  Logger.log('Seu código de leitura (cole no painel e não mostre a ninguém):');
+  Logger.log(p.getProperty('codigo'));
+}
+
+// Execute se alguém descobrir o código: o antigo para de funcionar.
+function trocarCodigo() {
+  PropertiesService.getScriptProperties().deleteProperty('codigo');
+  configurar();
+}
+
+function doGet() { return resposta({ ok: true }); }
+
+function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return resposta({ erro: 'pedido' }); }
+  if (d.a === 'visita') return resposta(registrar(d));
+  const codigo = PropertiesService.getScriptProperties().getProperty('codigo');
+  if (!codigo || String(d.codigo) !== codigo) return resposta({ erro: 'codigo' });
+  if (d.a === 'listar') return resposta(listar(Number(d.desde) || 0));
+  if (d.a === 'email') { PropertiesService.getScriptProperties().setProperty('email', d.ligado ? '1' : ''); return resposta({ ok: true }); }
+  if (d.a === 'apagar') return resposta(apagar(String(d.sessao)));
+  return resposta({ erro: 'acao' });
+}
+
+function resposta(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function planilha() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABA); }
+
+// Tira quebras de linha, corta o tamanho e impede que um texto vire fórmula na planilha.
+function limpo(v, n) {
+  const s = String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+  return /^[=+\-@]/.test(s) ? ' ' + s : s;
+}
+
+function achar(aba, sessao) {
+  const n = aba.getLastRow();
+  if (n < 2) return 0;
+  const c = aba.getRange(2, 1, n - 1, 1).createTextFinder(sessao).matchEntireCell(true).findNext();
+  return c ? c.getRow() : 0;
+}
+
+function registrar(d) {
+  const id = /^[a-z0-9]{12,40}$/;
+  if (!id.test(d.sessao) || !id.test(d.visitante)) return { erro: 'pedido' };
+  const cache = CacheService.getScriptCache(), min = 'm' + Math.floor(Date.now() / 60000), n = Number(cache.get(min)) || 0;
+  if (n > 200) return { erro: 'limite' };
+  cache.put(min, String(n + 1), 120);
+  const trava = LockService.getScriptLock();
+  if (!trava.tryLock(10000)) return { erro: 'ocupado' };
+  let nova = false, linha;
+  try {
+    const aba = planilha(), agora = new Date(), seg = Math.max(0, Math.min(86400, Math.round(Number(d.segundos)) || 0));
+    const r = achar(aba, d.sessao);
+    if (r) {
+      const faixa = aba.getRange(r, 1, 1, COLUNAS.length), v = faixa.getValues()[0];
+      v[3] = agora; v[4] = Math.max(Number(v[4]) || 0, seg); v[5] = limpo(d.paginas, 200) || v[5];
+      v[12] = limpo(d.nome, 80) || v[12]; v[13] = limpo(d.empresa, 80) || v[13];
+      faixa.setValues([v]);
+    } else {
+      if (aba.getLastRow() > 50000) return { erro: 'cheia' };
+      nova = true;
+      linha = [d.sessao, d.visitante, agora, agora, seg, limpo(d.paginas, 200), limpo(d.aparelho, 30), limpo(d.navegador, 30), limpo(d.idioma, 20), limpo(d.fuso, 60), limpo(d.origem, 120), limpo(d.link, 80), limpo(d.nome, 80), limpo(d.empresa, 80)];
+      aba.getRange(aba.getLastRow() + 1, 1, 1, COLUNAS.length).setValues([linha]);
+    }
+  } finally { trava.releaseLock(); }
+  if (nova) try { avisarPorEmail(linha, cache); } catch (x) { console.error(x); }
+  return { ok: true };
+}
+
+// No máximo um e-mail a cada 10 minutos, para não encher sua caixa.
+function avisarPorEmail(v, cache) {
+  const p = PropertiesService.getScriptProperties();
+  if (p.getProperty('email') !== '1' || cache.get('email')) return;
+  cache.put('email', '1', 600);
+  const quem = [v[12], v[13]].filter(String).join(', ') || (v[11] ? 'Link de ' + v[11] : 'Visitante sem identificação');
+  MailApp.sendEmail(p.getProperty('dono'), 'Nova visita no seu portfólio: ' + quem,
+    quem + '\nQuando: ' + Utilities.formatDate(v[2], Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss') + '\nAparelho: ' + v[6] + ', ' + v[7] + '\nVeio de: ' + (v[10] || 'acesso direto') + '\n\nVeja tudo na aba Visitas do painel.');
+}
+
+function listar(desde) {
+  const aba = planilha(), n = aba.getLastRow(), agora = Date.now();
+  const l = n < 2 ? [] : aba.getRange(2, 1, n - 1, COLUNAS.length).getValues();
+  const visitas = l.map(function (v) { const o = {}; COLUNAS.forEach(function (c, i) { o[c] = v[i] instanceof Date ? v[i].getTime() : typeof v[i] === 'string' ? v[i].trim() : v[i]; }); return o; })
+    .filter(function (o) { return o.sessao && o.ultimo > desde; });
+  return { agora: agora, email: PropertiesService.getScriptProperties().getProperty('email') === '1', visitas: visitas };
+}
+
+function apagar(sessao) {
+  const trava = LockService.getScriptLock();
+  trava.waitLock(10000);
+  try { const aba = planilha(), r = achar(aba, sessao); if (r) aba.deleteRow(r); } finally { trava.releaseLock(); }
+  return { ok: true };
+}

@@ -9,7 +9,7 @@
 <meta property="og:title" content="SAMIDIGII – Portfólio de Renato Samias">
 <meta property="og:description" content="Design gráfico, web design e desenvolvimento de sistemas.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=8">
 <link rel="stylesheet" href="dados/cores.css">
 </head>
 <body>
@@ -94,7 +94,7 @@
 </style>
 <header class="topo"><div class="dentro">
   <a class="casa" href="#inicio" aria-label="SAMIDIGII, página inicial"><svg aria-hidden="true"><use href="#logo"/></svg></a>
-  <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Principal"><a href="#inicio" data-t="nav-inicio" data-l="Menu: Início">Início</a><a href="#servicos" data-t="nav-servicos" data-l="Menu: Serviços">Serviços</a><a href="#portfolio" data-t="nav-portfolio" data-l="Menu: Portfólio">Portfólio</a><a href="#contato" data-t="nav-contato" data-l="Menu: Contato">Contato</a></nav>
 </div></header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -107,7 +107,7 @@
 </defs></svg>
 
 <style>.gere{background:var(--tinta);color:#fff}.gere .dentro{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:4px}.gere b{flex:1 1 200px}.gere a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}</style>
-<div class="gere" id="gere" hidden><div class="dentro"><b>Só você vê esta barra</b><a href="painel.html#novo">Inserir trabalho</a><a href="painel.html">Editar ou excluir</a><a href="painel.html#cores">Cores</a><a href="painel.html#textos">Editor visual</a></div></div>
+<div class="gere" id="gere" hidden></div>
 <main>
 <section class="pg" id="p-inicio">
 <style>
@@ -116,21 +116,22 @@
 .hero p{font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.45;margin:22px 0 28px;max-width:36ch}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .hero .texto{padding-bottom:44px}
-.cena{display:block;width:100%;height:auto;align-self:end}
+.hero .moldura{align-self:end}.cena{display:block;width:100%;height:auto}.hero .nova{display:block;margin:auto;max-width:100%;max-height:560px}
+.nova[data-rec=quadrado],.moldura img[data-rec=quadrado]{aspect-ratio:1;object-fit:cover}.moldura img[data-rec=retrato]{aspect-ratio:4/5;object-fit:cover}.moldura img[data-rec=paisagem]{aspect-ratio:4/3;object-fit:cover}.moldura img[data-rec=circulo]{aspect-ratio:1;object-fit:cover;border-radius:50%}.moldura img[data-rec]:not([data-rec=""]){width:min(100%,460px);height:auto;object-position:top}
 @media(max-width:860px){.hero .dentro{grid-template-columns:minmax(0,1fr)}.hero .texto{padding-bottom:0}}
 </style>
 <div class="hero"><div class="dentro">
   <div class="texto"><h1 data-t="hero-titulo" data-l="Título principal">Marcas, impressos, sites e sistemas por Renato Samias</h1>
   <p data-t="hero-texto" data-l="Texto abaixo do título">Designer gráfico, web designer e desenvolvedor. Atendo empresas e organizações sem fins lucrativos.</p>
-  <div class="acoes" data-m="hero-botoes"><a class="bt amarelo" href="#portfolio">Ver trabalhos</a><a class="bt" href="#contato">Pedir orçamento</a></div></div>
-  <svg class="cena" viewBox="0 0 660 520" role="img" aria-label="Camisa, site, livro, caderno e post com a marca SAMIDIGII aplicada">
+  <div class="acoes"><a class="bt amarelo" data-t="hero-bt1" data-l="Botão 1 da abertura" href="#portfolio">Ver trabalhos</a><a class="bt" data-t="hero-bt2" data-l="Botão 2 da abertura" href="#contato">Pedir orçamento</a></div></div>
+  <div class="moldura" data-i="hero-foto" data-l="Imagem da página inicial"><svg class="cena" viewBox="0 0 660 520" role="img" aria-label="Camisa, site, livro, caderno e post com a marca SAMIDIGII aplicada">
     <path fill="var(--amarelo)" d="M150 520 520 150l140 140v230z"/><path fill="var(--vermelho)" d="M0 520 210 310l210 210z"/>
     <svg x="252" y="24" width="390" height="259" style="--a:var(--vermelho);--b:var(--amarelo);--c:var(--azul)"><use href="#navegador"/></svg>
     <svg x="8" y="58" width="300" height="295" style="--a:#fff;--b:var(--vermelho)"><use href="#camisa"/></svg>
     <svg x="462" y="236" width="150" height="277" style="--a:var(--vermelho);--b:var(--azul)"><use href="#celular"/></svg>
     <svg x="266" y="258" width="206" height="245" style="--a:var(--tinta);--b:var(--azul);--c:#fff"><use href="#livro"/></svg>
     <svg x="96" y="300" width="164" height="206" style="--a:var(--amarelo);--b:#fff;--c:var(--tinta)"><use href="#caderno"/></svg>
-  </svg>
+  </svg></div>
 </div></div>
 
 <style>
@@ -166,9 +167,9 @@
 .chama .dentro{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:clamp(40px,6vw,68px)}
 .chama h2{max-width:18ch}
 </style>
-<div class="dest dentro" id="destaques" hidden><div class="linha"><h2 data-t="dest-titulo" data-l="Título dos destaques">Trabalhos em destaque</h2><a class="bt vazado" href="#portfolio">Ver todo o portfólio</a></div><div class="obras" id="obras-destaque"></div></div>
+<div class="dest dentro" id="destaques" hidden><div class="linha"><h2 data-t="dest-titulo" data-l="Título dos destaques">Trabalhos em destaque</h2><a class="bt vazado" data-t="dest-botao" data-l="Botão dos destaques" href="#portfolio">Ver todo o portfólio</a></div><div class="obras" id="obras-destaque"></div></div>
 <div class="faz"><div class="dentro"><h2 data-t="faz-titulo" data-l="Título da lista de serviços">O que eu faço</h2><ul id="resumo"></ul></div></div>
-<div class="chama"><div class="dentro"><h2 data-t="chama-titulo" data-l="Chamada final">Conte o que você precisa criar</h2><a class="bt amarelo" data-m="chama-botao1" href="#contato">Pedir orçamento</a></div></div>
+<div class="chama"><div class="dentro"><h2 data-t="chama-titulo" data-l="Chamada final">Conte o que você precisa criar</h2><a class="bt amarelo" data-t="chama-botao1" data-l="Botão da chamada" href="#contato">Pedir orçamento</a></div></div>
 </section>
 
 <section class="pg" id="p-servicos">
@@ -177,18 +178,18 @@
 .abre p{font-size:20px;font-weight:600;margin-top:16px;max-width:52ch}
 .serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .serv article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:20px 28px;align-items:center;padding:clamp(28px,4vw,56px) clamp(20px,4vw,56px)}
-.serv svg{width:100%;height:auto;max-height:230px;display:block}
+.serv svg,.serv .nova{width:100%;height:auto;max-height:230px;display:block;object-fit:contain}
 .serv p{margin:14px 0}.serv ul{margin:0 0 20px;padding-left:1.1em}
 .f-v{background:var(--vermelho);color:var(--no-vermelho)}.f-a{background:var(--amarelo);color:var(--no-amarelo)}.f-t{background:var(--tinta);color:#fff}.f-c{background:var(--claro)}
 .f-t .bt{background:#fff;color:var(--tinta);border-color:#fff}.f-t .bt:hover{background:var(--amarelo);border-color:var(--amarelo)}
 .ong{padding-block:clamp(48px,7vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px}
 @media(max-width:1000px){.serv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.ong{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.serv article{grid-template-columns:minmax(0,1fr)}.serv svg{max-height:170px;order:-1}}
+@media(max-width:520px){.serv article{grid-template-columns:minmax(0,1fr)}.serv svg{max-height:170px}.serv .moldura{order:-1}}
 </style>
 <div class="abre"><div class="dentro"><h1 data-t="serv-titulo" data-l="Título da página">Serviços</h1><p data-t="serv-texto" data-l="Texto de abertura">Para empresas, instituições e pessoas que precisam de um projeto novo ou de arte para o dia a dia.</p></div></div>
 <div class="serv" id="servicos-lista"></div>
-<div class="ong dentro"><h2 data-t="ong-titulo" data-l="Título sobre organizações">Comunicação para organizações sem fins lucrativos</h2><div><p data-t="ong-texto1" data-l="Organizações: parágrafo 1">Há 5 anos cuido, como voluntário, da comunicação de instituições: posts de divulgação, avisos de reunião, registro de atividades e homenagens.</p><p data-t="ong-texto2" data-l="Organizações: parágrafo 2" style="margin:14px 0 22px">Se a sua organização precisa de arte para um evento ou de uma identidade própria, me conte como ela funciona.</p><a class="bt" data-m="ong-botao" href="#contato" data-serv="Comunicação para organização sem fins lucrativos">Falar sobre minha organização</a></div></div>
+<div class="ong dentro"><h2 data-t="ong-titulo" data-l="Título sobre organizações">Comunicação para organizações sem fins lucrativos</h2><div><p data-t="ong-texto1" data-l="Organizações: parágrafo 1">Há 5 anos cuido, como voluntário, da comunicação de instituições: posts de divulgação, avisos de reunião, registro de atividades e homenagens.</p><p data-t="ong-texto2" data-l="Organizações: parágrafo 2" style="margin:14px 0 22px">Se a sua organização precisa de arte para um evento ou de uma identidade própria, me conte como ela funciona.</p><a class="bt" data-t="ong-botao" data-l="Botão das organizações" href="#contato" data-serv="Comunicação para organização sem fins lucrativos">Falar sobre minha organização</a></div></div>
 </section>
 
 <section class="pg" id="p-portfolio">
@@ -222,7 +223,7 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 .eu p{font-size:18px;margin-top:16px;max-width:60ch}
 .eu .acoes{margin-top:26px}.eu .bt:not(.amarelo){padding-inline:16px}
 .foto{position:relative;align-self:end;line-height:0;display:flex;justify-content:center}
-.foto svg{position:absolute;inset:auto 0 0;width:100%;height:86%}.foto img{position:relative;width:auto;max-height:470px}
+.foto svg{position:absolute;inset:auto 0 0;width:100%;height:86%}.foto .moldura{position:relative}.foto img{width:auto;max-height:470px}
 .obras-t{padding-top:clamp(40px,5vw,64px)}
 .lst{list-style:none;margin:0;padding:0}.lst p{margin-top:8px}
 .pexp{padding-block:clamp(44px,6vw,76px);border-top:2px solid var(--tinta)}
@@ -242,8 +243,8 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
   <h2 data-t="eu-nome" data-l="Nome e função">Renato Samias Forte, designer gráfico e editor de vídeo</h2>
   <p data-t="eu-texto1" data-l="Apresentação: parágrafo 1">Aqui estão meus principais trabalhos de design gráfico, edição de vídeo e comunicação visual para instituições, redes sociais e clientes diversos. Atendo de forma 100% remota, com pontualidade, criatividade e organização visual.</p>
   <p data-t="eu-texto2" data-l="Apresentação: parágrafo 2">Tenho orgulho de atuar no Conselho Indígena do Povo Kokama da Amazônia e na Organização Geral das Comunidades, em Benjamin Constant, onde cuido da comunicação completa: vídeos, cartazes e propagandas.</p>
-  <div class="acoes" data-m="eu-botoes"><button type="button" class="bt amarelo" data-vai="v-trab">Projetos</button><button type="button" class="bt" data-vai="v-exp">Experiência</button><button type="button" class="bt" data-vai="v-hab">Habilidades</button><button type="button" class="bt" data-vai="v-for">Formação</button></div></div>
-  <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--amarelo)" d="M0 400 200 90l200 310z"/><path fill="var(--vermelho)" d="M200 400 330 200l70 108v92z"/></svg><img src="trabalhos/renato-samias.webp" width="448" height="670" alt="Renato Samias, de terno azul-escuro"></div>
+  <div class="acoes"><button type="button" class="bt amarelo" data-t="eu-bt1" data-l="Botão: Projetos" data-vai="v-trab">Projetos</button><button type="button" class="bt" data-t="eu-bt2" data-l="Botão: Experiência" data-vai="v-exp">Experiência</button><button type="button" class="bt" data-t="eu-bt3" data-l="Botão: Habilidades" data-vai="v-hab">Habilidades</button><button type="button" class="bt" data-t="eu-bt4" data-l="Botão: Formação" data-vai="v-for">Formação</button></div></div>
+  <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--amarelo)" d="M0 400 200 90l200 310z"/><path fill="var(--vermelho)" d="M200 400 330 200l70 108v92z"/></svg><div class="moldura" data-i="eu-foto" data-l="Foto do portfólio"><img src="trabalhos/renato-samias.webp" width="448" height="670" alt="Renato Samias, de terno azul-escuro"></div></div>
 </div></div>
 <div class="dentro obras-t" id="v-trab"><h2 data-t="proj-titulo" data-l="Título dos projetos">Projetos</h2><p style="margin-top:12px" data-t="port-texto" data-l="Texto acima dos trabalhos">Toque em um trabalho para ver as imagens, os vídeos e os PDFs.</p>
 <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div><div class="obras pe-obras" id="obras"></div><p class="vazio" id="vazio" hidden></p></div>
@@ -270,7 +271,7 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 <li><b data-t="for5-a" data-l="Formação 5: período"></b><div><h3 data-t="for5-t" data-l="Formação 5: título"></h3><p data-t="for5-d" data-l="Formação 5: descrição"></p></div></li>
 <li><b data-t="for6-a" data-l="Formação 6: período"></b><div><h3 data-t="for6-t" data-l="Formação 6: título"></h3><p data-t="for6-d" data-l="Formação 6: descrição"></p></div></li>
 </ul></div></div>
-<div class="chama"><div class="dentro"><h2 data-t="obrigado" data-l="Mensagem final">Muito obrigado pela visita</h2><a class="bt amarelo" data-m="chama-botao2" href="#contato">Pedir orçamento</a></div></div>
+<div class="chama"><div class="dentro"><h2 data-t="obrigado" data-l="Mensagem final">Muito obrigado pela visita</h2><a class="bt amarelo" data-t="chama-botao2" data-l="Botão da chamada" href="#contato">Pedir orçamento</a></div></div>
 </section>
 
 <section class="pg" id="p-contato">
@@ -289,7 +290,7 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
     <label>Seu nome<input id="f-nome" autocomplete="name"></label>
     <label>Serviço<select id="f-servico"></select></label>
     <label>O que você precisa<textarea id="f-texto" placeholder="Ex.: camisa para um evento, 40 unidades, arte frente e costas"></textarea></label>
-    <a class="bt" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <a class="bt" id="enviar" data-t="ped-botao" data-l="Botão do formulário" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
     <p data-t="ped-texto" data-l="Aviso do formulário">O botão abre o WhatsApp com a mensagem pronta. Você confere e envia por lá.</p>
   </form>
 </div>
@@ -303,12 +304,13 @@ footer svg{width:84px;height:70px}[data-t]{overflow-wrap:break-word}
 .fora{display:none!important}
 footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
 </style>
-<footer><div class="dentro"><svg aria-hidden="true"><use href="#logo"/></svg><p><b data-t="rod-nome" data-l="Seu nome">Renato Samias</b><br><span data-t="rod-texto" data-l="Sua descrição">Design gráfico, web design e desenvolvimento de sistemas</span></p><div><span id="redes"></span><a href="painel.html">Acesso do autor</a></div></div></footer>
+<footer><div class="dentro"><svg aria-hidden="true"><use href="#logo"/></svg><p><b data-t="rod-nome" data-l="Seu nome">Renato Samias</b><br><span data-t="rod-texto" data-l="Sua descrição">Design gráfico, web design e desenvolvimento de sistemas</span></p><div><span id="redes"></span></div></div></footer>
 <dialog id="janela" aria-labelledby="j-titulo"><div class="ver" id="ver"></div></dialog>
 <noscript><p style="padding:20px">Ative o JavaScript para ver o portfólio.</p></noscript>
-<script src="comum.js?v=5"></script>
-<script src="servicos.js?v=5"></script>
+<script src="comum.js?v=8"></script>
+<script src="servicos.js?v=8"></script>
 <script src="dados/textos.js"></script>
-<script src="site.js?v=5"></script>
+<script src="visitas.js?v=8"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

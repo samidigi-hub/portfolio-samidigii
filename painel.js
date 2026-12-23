@@ -9,7 +9,7 @@ let repo='',chave='',ramo='main',commit='',dados={contato:{},trabalhos:[]},atual
 // ---------- avisos e telas ----------
 let relogio;
 function aviso(t,erro=false,fica=false){clearTimeout(relogio);const a=$('aviso');a.hidden=!t;a.textContent=t||'';a.className=erro?'erro':'';if(t&&!erro&&!fica)relogio=setTimeout(()=>a.hidden=true,9000)}
-function tela(n){for(const x of['entrar','t-lista','t-form','t-contatos'])$(x).hidden=x!==n;const of=n==='t-cores'||n==='t-textos';$('oficina').hidden=!of;$('t-cores').hidden=n!=='t-cores';$('t-textos').hidden=n!=='t-textos';document.querySelector('main').classList.toggle('largo',of);$('sair').hidden=$('abas').hidden=n==='entrar';document.querySelectorAll('[data-aba]').forEach(b=>b.dataset.aba===(n==='t-form'?'t-lista':n)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+function tela(n){for(const x of['entrar','t-lista','t-form','t-contatos','t-visitas'])$(x).hidden=x!==n;const of=n==='t-cores'||n==='t-textos';$('oficina').hidden=!of;$('t-cores').hidden=n!=='t-cores';$('t-textos').hidden=n!=='t-textos';document.querySelector('main').classList.toggle('largo',of);$('sair').hidden=$('abas').hidden=n==='entrar';document.querySelectorAll('[data-aba]').forEach(b=>b.dataset.aba===(n==='t-form'?'t-lista':n)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 async function fazendo(t,f){
   if(ocupado)return;ocupado=true;document.querySelectorAll('main button:not(#oficina *),#abas button').forEach(b=>b.disabled=true);aviso(t,false,true);
   try{await f()}catch(e){aviso(e.message||String(e),true)}finally{ocupado=false;document.querySelectorAll('main button:not(#oficina *),#abas button').forEach(b=>b.disabled=false)}
@@ -40,7 +40,7 @@ async function gravar(msg,novos,muda,gera){
   for(const[i,n]of novos.entries()){aviso(`Enviando arquivo ${i+1} de ${novos.length}…`,false,true);blobs.push({path:n.path,mode:'100644',type:'blob',sha:(await api('/git/blobs',{method:'POST',body:{content:await b64(n.file),encoding:'base64'}})).sha})}
   aviso('Salvando no GitHub…',false,true);
   for(let t=0;;t++){
-    const d=await carregar(),apagar=[...new Set(muda(d)||[])],usados=JSON.stringify(d.trabalhos);d.versao=Date.now();
+    const d=await carregar(),apagar=[...new Set(muda(d)||[])],usados=JSON.stringify([d.trabalhos,d.imagens]);d.versao=Date.now();
     const base=await api('/git/commits/'+commit),arv=await api(`/git/trees/${base.tree.sha}?recursive=1`),tem=new Set(arv.tree.map(x=>x.path));
     const tree=[...blobs,...apagar.filter(p=>/^trabalhos\/[^/]+$/.test(p)&&tem.has(p)&&!usados.includes(JSON.stringify(p))).map(path=>({path,mode:'100644',type:'blob',sha:null})),{path:DADOS,mode:'100644',type:'blob',content:JSON.stringify(d,null,2)+'\n'},...(gera?gera(d).map(x=>({mode:'100644',type:'blob',...x})):[])];
     const a=await api('/git/trees',{method:'POST',body:{base_tree:base.tree.sha,tree}});
@@ -62,10 +62,10 @@ const pega=k=>{try{return sessionStorage.getItem(k)||localStorage.getItem(k)||''
 {const h=location.hostname,m=h.match(/^([\w-]+)\.github\.io$/),p=location.pathname.split('/')[1]||'';$('repo').value=pega('sam-repo')||(m?`${m[1]}/${p&&!p.includes('.')?p:h}`:'')}
 async function entrar(){
   const r=await api('');if(r.archived)throw new Error('Este repositório está arquivado no GitHub e não aceita mudanças.');
-  ramo=r.default_branch;dados=await carregar();$('chave').value='';listar();tela('t-lista');aviso('');
+  ramo=r.default_branch;dados=await carregar();dispatchEvent(new Event('entrou'));$('chave').value='';listar();tela('t-lista');aviso('');
   const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(editar|excluir)-(.+)$/),t=m&&dados.trabalhos.find(x=>x.id===m[2]);
   history.replaceState(null,'',location.pathname);
-  if(h==='novo')abrir(null);else if(h==='cores')await abreOficina('t-cores');else if(h==='textos')await abreOficina('t-textos');else if(t)(m[1]==='editar'?abrir:excluir)(t);
+  if(h==='novo')abrir(null);else if(h==='visitas'){tela('t-visitas');window.VISITAS.abrir()}else if(h==='cores')await abreOficina('t-cores');else if(h==='textos')await abreOficina('t-textos');else if(t)(m[1]==='editar'?abrir:excluir)(t);
 }
 $('entrar').onsubmit=e=>{e.preventDefault();fazendo('Entrando…',async()=>{
   repo=$('repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\.git$|\/$/g,'');chave=$('chave').value.trim();
@@ -73,7 +73,7 @@ $('entrar').onsubmit=e=>{e.preventDefault();fazendo('Entrando…',async()=>{
   await entrar();const l=$('lembrar').checked;
   for(const[k,v]of[['sam-repo',repo],['sam-chave',chave]]){guarda(sessionStorage,k,v);guarda(localStorage,k,l?v:null)}
 })};
-$('sair').onclick=()=>{for(const s of[sessionStorage,localStorage])guarda(s,'sam-chave',null);chave='';location.reload()};
+$('sair').onclick=()=>{for(const s of[sessionStorage,localStorage])for(const k of['sam-chave','sam-vk'])guarda(s,k,null);chave='';location.reload()};
 
 // ---------- lista ----------
 const url=p=>/^https?:\/\//.test(p)?p:`https://raw.githubusercontent.com/${repo}/${commit}/${rota(p)}`;
@@ -172,10 +172,10 @@ $('t-contatos').onsubmit=e=>{e.preventDefault();const c=Object.fromEntries(CC.ma
   if(c.whatsapp.length<12){aviso('Escreva o WhatsApp completo, com 55 e o DDD. Exemplo: 55 97 90000-0000.',true);return}
   fazendo('Salvando…',async()=>{await gravar('Atualiza contatos',[],d=>{d.contato={...d.contato,...c}});tela('t-lista');aviso('Contatos salvos. Publicando no site, aguarde cerca de 1 minuto…')})};
 
-document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>({'t-lista':()=>{tela('t-lista');aviso('')},'t-cores':()=>abreOficina('t-cores'),'t-textos':()=>abreOficina('t-textos'),'t-contatos':abreContatos})[b.dataset.aba]());
+document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>({'t-lista':()=>{tela('t-lista');aviso('')},'t-cores':()=>abreOficina('t-cores'),'t-textos':()=>abreOficina('t-textos'),'t-contatos':abreContatos,'t-visitas':()=>{tela('t-visitas');aviso('');window.VISITAS.abrir()}})[b.dataset.aba]());
 
 const abreOficina=async t=>{tela(t);aviso('');await window.OFICINA.abrir(dados,t)};
-window.PAINEL={aviso,fazendo,gravar,dados:()=>dados};
+window.PAINEL={reduzir,ext,TIPOS,LIMITE,aviso,fazendo,gravar,dados:()=>dados};
 addEventListener('DOMContentLoaded',()=>{
 if(pega('sam-chave')&&pega('sam-repo')){repo=pega('sam-repo');chave=pega('sam-chave');fazendo('Entrando…',entrar)}
 });
