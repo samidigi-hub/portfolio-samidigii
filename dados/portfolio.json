@@ -1,0 +1,45 @@
+{
+  "contato": {
+    "whatsapp": "5597981014086",
+    "email": "",
+    "instagram": "",
+    "facebook": "",
+    "github": "https://github.com/samidigi-hub"
+  },
+  "trabalhos": [
+    {
+      "id": "identidade-samidigii",
+      "titulo": "Identidade visual SAMIDIGII",
+      "categoria": "Identidade visual",
+      "ano": "",
+      "cliente": "",
+      "descricao": "Marca própria em azul, vermelho e amarelo, aplicada em materiais impressos e digitais.",
+      "destaque": true,
+      "capa": "",
+      "midias": [
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/identidade-samidigii.svg",
+          "nome": "Marca SAMIDIGII nas três cores"
+        }
+      ]
+    },
+    {
+      "id": "apostila-canva",
+      "titulo": "Apostila de apresentações no Canva",
+      "categoria": "Livros e cadernos",
+      "ano": "2026",
+      "cliente": "",
+      "descricao": "Material de apoio do curso de Informática Básica: cores, alinhamento e diagramação.",
+      "destaque": true,
+      "capa": "trabalhos/apostila-canva-capa.jpg",
+      "midias": [
+        {
+          "tipo": "pdf",
+          "src": "https://samidigi-hub.github.io/Apostilas/apostila-canva-cores-alinhamento.pdf",
+          "nome": "Apostila completa"
+        }
+      ]
+    }
+  ]
+}
