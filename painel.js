@@ -121,6 +121,7 @@ $('solta').ondragover=e=>{e.preventDefault();$('solta').classList.add('sobre')};
 $('solta').ondrop=e=>{e.preventDefault();$('solta').classList.remove('sobre');juntar(e.dataTransfer.files)};
 function juntarLink(){
   let u;try{u=new URL($('link').value.trim());if(!/^https?:$/.test(u.protocol))throw 0}catch{aviso('Cole o endereço completo, começando com https://',true);return false}
+  if(/(^|\.)canva\.link$/.test(u.hostname)||(/(^|\.)canva\.com$/.test(u.hostname)&&/\/edit/.test(u.pathname))){aviso('Esse link do Canva pode deixar qualquer pessoa editar sua arte. No Canva, use Compartilhar > Link público de visualização e cole aqui o endereço que termina em /view ou /watch.',true);return false}
   const h=u.href;midias.push({tipo:/\.pdf($|\?)/i.test(h)?'pdf':/\.(mp4|webm)($|\?)/i.test(h)?'video':/\.(png|jpe?g|webp|gif|svg)($|\?)/i.test(h)?'imagem':'link',src:h,nome:yt(h)?'Vídeo no YouTube':u.hostname.replace(/^www\./,'')});
   $('link').value='';verMidias();aviso('');return true;
 }

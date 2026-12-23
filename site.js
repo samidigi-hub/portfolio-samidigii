@@ -2,7 +2,9 @@
 const TX=window.TEXTOS||{},esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 // Textos mudados no painel entram no lugar dos originais; serviço com título vazio fica escondido.
 const SERVICOS=window.SERVICOS.map((s,i)=>{const n=(TX.servicos||[])[i]||{};return{...s,...n,t:esc(n.t??s.t),r:esc(n.r??s.r),d:esc(n.d??s.d),i:(n.i??s.i).map(esc)}}).filter(s=>s.t);
-for(const e of document.querySelectorAll('[data-t]'))if(TX[e.dataset.t])e.textContent=TX[e.dataset.t];
+for(const e of document.querySelectorAll('[data-t]')){const v=TX[e.dataset.t];if(v)e.textContent=v==='-'?'':v}
+// Item sem título fica escondido (no painel, um traço esconde o item).
+for(const l of document.querySelectorAll('.lst li'))if(!l.querySelector('h3').textContent.trim())l.remove();
 {const n=k=>parseFloat((document.querySelector(`[data-t=${k}]`).textContent.match(/\d+/)||[])[0]),p=n('anos2')/n('anos1');if(p>0)document.querySelector('.b5').style.setProperty('--p',Math.min(100,Math.max(38,p*100))+'%')}
 const $=i=>document.getElementById(i);
 const el=(t,p={},...f)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...f.filter(x=>x!=null));return e};
@@ -26,7 +28,7 @@ function pagina(){
   scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',pagina);pagina();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-serv]');if(b){$('f-servico').value=b.dataset.serv;mensagem()}});
+document.addEventListener('click',e=>{const v=e.target.closest('[data-vai]');if(v)$(v.dataset.vai).scrollIntoView();const b=e.target.closest('[data-serv]');if(b){$('f-servico').value=b.dataset.serv;mensagem()}});
 
 // ---------- contato ----------
 function mensagem(){
@@ -49,6 +51,7 @@ function contatos(){
 // ---------- trabalhos ----------
 const yt=u=>(u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)||[])[1];
 const vm=u=>(u.match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1];
+const cv=u=>(u.match(/^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/(?:view|watch)/)||[])[0];
 function capa(t){
   if(t.capa)return t.capa;
   const m=t.midias||[],i=m.find(x=>x.tipo==='imagem');if(i)return i.src;
@@ -64,9 +67,9 @@ function cartao(t){
 }
 function midia(m,t){
   const u=seguro(m.src),f=el('figure',{className:'midia'});if(!u)return null;
-  const y=yt(u),v=vm(u);
+  const y=yt(u),v=vm(u),c=cv(u);
   if(m.tipo==='imagem')f.append(el('img',{src:u,alt:m.nome||t.titulo}));
-  else if(y||v)f.append(el('iframe',{src:y?`https://www.youtube-nocookie.com/embed/${y}`:`https://player.vimeo.com/video/${v}`,title:'Vídeo: '+t.titulo,allow:'fullscreen; picture-in-picture; encrypted-media',referrerPolicy:'strict-origin-when-cross-origin',allowFullscreen:true}),el('div',{className:'arq'},el('span',{textContent:'Se o vídeo não abrir aqui:'}),el('a',{className:'bt vazado',href:u,target:'_blank',rel:'noopener',textContent:'Assistir no site'})));
+  else if(y||v||c)f.append(el('iframe',{src:y?`https://www.youtube-nocookie.com/embed/${y}`:c?c+'?embed':`https://player.vimeo.com/video/${v}`,title:'Apresentação: '+t.titulo,allow:'fullscreen; picture-in-picture; encrypted-media',referrerPolicy:'strict-origin-when-cross-origin',allowFullscreen:true}),el('div',{className:'arq'},el('span',{textContent:'Se não abrir aqui:'}),el('a',{className:'bt vazado',href:u,target:'_blank',rel:'noopener',textContent:'Abrir em outra página'})));
   else if(m.tipo==='video')f.append(el('video',{src:u,controls:true,preload:'metadata',playsInline:true}));
   else f.append(el('div',{className:'arq'},el('b',{textContent:m.nome||(m.tipo==='pdf'?'Arquivo PDF':'Página do trabalho')}),el('a',{className:'bt',href:u,target:'_blank',rel:'noopener',textContent:m.tipo==='pdf'?'Abrir PDF':'Abrir link'})));
   return f;

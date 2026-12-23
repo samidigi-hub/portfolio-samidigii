@@ -146,7 +146,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
   <label>Cliente ou organização (opcional)<input id="cliente" maxlength="120"></label>
   <label>Descrição (opcional)<textarea id="descricao" maxlength="1500"></textarea></label>
   <div id="solta"><label class="bt" for="arquivos">Escolher imagens, PDFs ou vídeos</label><input id="arquivos" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.mp4,.webm"><p>Ou arraste para cá. PNG, JPEG, WebP, SVG, GIF, PDF, MP4 ou WebM, até 25 MB cada.</p></div>
-  <div class="junta"><label>Link de vídeo ou página (YouTube, Vimeo, Instagram, site)<input id="link" type="url" placeholder="https://"></label><button class="bt vazado" id="b-link" type="button">Adicionar link</button></div>
+  <div class="junta"><label>Link de vídeo ou página (YouTube, Vimeo, Canva, Instagram, site)<input id="link" type="url" placeholder="https://"></label><button class="bt vazado" id="b-link" type="button">Adicionar link</button></div>
   <ul id="midias"></ul>
   <label>Imagem de capa (opcional)<input id="capa" type="file" accept=".png,.jpg,.jpeg,.webp"></label>
   <p style="font-size:15px;margin-top:-10px">Sem capa, o site usa a primeira imagem, a primeira página do PDF ou a miniatura do YouTube.</p>
@@ -167,7 +167,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 </form>
 
 <form id="t-textos" hidden>
-  <h2>Textos do site</h2><p>Campo vazio volta ao texto original. Para títulos e descrições dos trabalhos, use a aba Trabalhos, em “Editar”.</p>
+  <h2>Textos do site</h2><p>Campo vazio volta ao texto original. Em Experiência, Habilidade e Formação, preencha os campos livres para acrescentar um item, ou escreva só um traço (-) no título para esconder. Para títulos e descrições dos trabalhos, use a aba Trabalhos, em “Editar”.</p>
   <div id="textos"></div>
   <div class="acoes"><button class="bt">Salvar textos</button><button class="bt vazado" type="button" data-volta>Cancelar</button></div>
 </form>

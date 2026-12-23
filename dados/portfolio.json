@@ -8,6 +8,50 @@
   },
   "trabalhos": [
     {
+      "id": "conselho-kokama",
+      "titulo": "Comunicação do Conselho Indígena Kokama",
+      "categoria": "Organizações sem fins lucrativos",
+      "ano": "2026",
+      "cliente": "Conselho Indígena do Povo Kokama da Amazônia",
+      "descricao": "Comunicação e identidade visual para o Conselho: materiais institucionais digitais, cartazes de eventos e edição de vídeos para a preservação cultural e a divulgação nas redes sociais.",
+      "destaque": true,
+      "capa": "",
+      "midias": [
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/kokama-dia-das-maes.webp",
+          "nome": "Cartaz do Dia das Mães"
+        },
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/kokama-juventude-indigena.webp",
+          "nome": "Cartaz Direitos da Juventude Indígena em Pauta"
+        }
+      ]
+    },
+    {
+      "id": "organizacao-kukama-benjamin-constant",
+      "titulo": "Comunicação da Organização Geral das Comunidades",
+      "categoria": "Organizações sem fins lucrativos",
+      "ano": "",
+      "cliente": "Organização Geral das Comunidades Agricultores do Povo Indígena Kukama de Benjamin Constant-AM",
+      "descricao": "Atuação como secretário e gestor visual: identidade visual, peças de propaganda e cartazes oficiais de divulgação. Também produzo conteúdo audiovisual para o fortalecimento da cultura do povo Kokama, com posts e mídias informativas.",
+      "destaque": true,
+      "capa": "",
+      "midias": [
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/orgapik-reuniao-geral.webp",
+          "nome": "Cartaz da reunião geral"
+        },
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/orgapik-19-de-abril.webp",
+          "nome": "Mensagem do Dia dos Povos Originários"
+        }
+      ]
+    },
+    {
       "id": "post-de-mensagens-my0hqznu",
       "titulo": "Post de mensagens",
       "categoria": "Redes sociais",
@@ -31,7 +75,7 @@
       "ano": "",
       "cliente": "",
       "descricao": "Marca própria em azul, vermelho e amarelo, aplicada em materiais impressos e digitais.",
-      "destaque": true,
+      "destaque": false,
       "capa": "",
       "midias": [
         {

@@ -214,8 +214,63 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 .midia iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .arq{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px;text-align:left;overflow-wrap:anywhere}
 </style>
-<div class="abre"><div class="dentro"><h1>Portfólio</h1><p data-t="port-texto" data-l="Texto de abertura">Toque em um trabalho para ver as imagens, os vídeos e os PDFs.</p></div></div>
-<div class="dentro"><div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div><div class="obras pe-obras" id="obras"></div><p class="vazio" id="vazio" hidden></p></div>
+<style>
+.eu{background:var(--azul);color:var(--no-azul);overflow:clip}
+.eu .dentro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px 48px;align-items:end}
+.eu .tx{padding-block:clamp(28px,4vw,52px) clamp(32px,4.5vw,56px)}
+.eu h2{font-size:clamp(20px,2vw,26px);margin-top:14px}
+.eu p{font-size:18px;margin-top:16px;max-width:60ch}
+.eu .acoes{margin-top:26px}.eu .bt:not(.amarelo){padding-inline:16px}
+.foto{position:relative;align-self:end;line-height:0;display:flex;justify-content:center}
+.foto svg{position:absolute;inset:auto 0 0;width:100%;height:86%}.foto img{position:relative;width:auto;max-height:470px}
+.obras-t{padding-top:clamp(40px,5vw,64px)}
+.lst{list-style:none;margin:0;padding:0}.lst p{margin-top:8px}
+.pexp{padding-block:clamp(44px,6vw,76px);border-top:2px solid var(--tinta)}
+.pexp .lst{margin-top:28px}.pexp .lst div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 40px;padding-block:22px;border-top:2px solid var(--tinta)}.pexp .lst p{margin:0}
+.phab .lst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.phab .lst li{padding:clamp(28px,3.6vw,48px) clamp(20px,3vw,44px);background:var(--amarelo);color:var(--no-amarelo)}
+.phab .lst li:nth-child(3n+2){background:var(--vermelho);color:var(--no-vermelho)}.phab .lst li:nth-child(3n){background:var(--tinta);color:#fff}
+.phab .cb{padding-block:clamp(36px,5vw,60px) 28px}.phab .cb p{margin-top:12px}
+.pfor{background:var(--claro);padding-block:clamp(44px,6vw,76px)}.pfor .cb p{margin-top:12px}
+.pfor .lst{margin-top:30px}.pfor .lst li{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:4px 32px;padding-block:20px;border-top:2px solid var(--tinta)}
+.pfor .lst b{font-size:clamp(22px,2.4vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+@media(max-width:860px){.phab .lst{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.eu .dentro,.pexp .lst div,.pfor .lst li{grid-template-columns:minmax(0,1fr)}.eu .tx{padding-bottom:0}.foto img{max-height:340px}}
+</style>
+<div class="eu"><div class="dentro">
+  <div class="tx"><h1>Portfólio</h1>
+  <h2 data-t="eu-nome" data-l="Nome e função">Renato Samias Forte, designer gráfico e editor de vídeo</h2>
+  <p data-t="eu-texto1" data-l="Apresentação: parágrafo 1">Aqui estão meus principais trabalhos de design gráfico, edição de vídeo e comunicação visual para instituições, redes sociais e clientes diversos. Atendo de forma 100% remota, com pontualidade, criatividade e organização visual.</p>
+  <p data-t="eu-texto2" data-l="Apresentação: parágrafo 2">Tenho orgulho de atuar no Conselho Indígena do Povo Kokama da Amazônia e na Organização Geral das Comunidades, em Benjamin Constant, onde cuido da comunicação completa: vídeos, cartazes e propagandas.</p>
+  <div class="acoes"><button type="button" class="bt amarelo" data-vai="v-trab">Projetos</button><button type="button" class="bt" data-vai="v-exp">Experiência</button><button type="button" class="bt" data-vai="v-hab">Habilidades</button><button type="button" class="bt" data-vai="v-for">Formação</button></div></div>
+  <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--amarelo)" d="M0 400 200 90l200 310z"/><path fill="var(--vermelho)" d="M200 400 330 200l70 108v92z"/></svg><img src="trabalhos/renato-samias.webp" width="448" height="670" alt="Renato Samias, de terno azul-escuro"></div>
+</div></div>
+<div class="dentro obras-t" id="v-trab"><h2>Projetos</h2><p style="margin-top:12px" data-t="port-texto" data-l="Texto acima dos trabalhos">Toque em um trabalho para ver as imagens, os vídeos e os PDFs.</p>
+<div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div><div class="obras pe-obras" id="obras"></div><p class="vazio" id="vazio" hidden></p></div>
+<div class="pexp dentro" id="v-exp"><h2>Experiência profissional</h2><ul class="lst">
+<li><div><h3 data-t="exp1-t" data-l="Experiência 1: título">Designer gráfico freelancer</h3><p data-t="exp1-d" data-l="Experiência 1: descrição">Atendimento remoto a diversos clientes: peças para redes sociais, cartazes publicitários, logotipos comerciais e identidades visuais completas.</p></div></li>
+<li><div><h3 data-t="exp2-t" data-l="Experiência 2: título">Conselho Indígena do Povo Kokama da Amazônia</h3><p data-t="exp2-d" data-l="Experiência 2: descrição">Prestação de serviços e trabalho voluntário na comunicação: postagens para redes sociais, artes promocionais e edição de vídeos institucionais.</p></div></li>
+<li><div><h3 data-t="exp3-t" data-l="Experiência 3: título">Secretário e responsável visual</h3><p data-t="exp3-d" data-l="Experiência 3: descrição">Organização Geral das Comunidades Agricultores do Povo Indígena Kukama de Benjamin Constant-AM. Gestão da comunicação interna e produção de propagandas, cartazes e criativos oficiais.</p></div></li>
+<li><div><h3 data-t="exp4-t" data-l="Experiência 4: título"></h3><p data-t="exp4-d" data-l="Experiência 4: descrição"></p></div></li>
+<li><div><h3 data-t="exp5-t" data-l="Experiência 5: título"></h3><p data-t="exp5-d" data-l="Experiência 5: descrição"></p></div></li>
+</ul></div>
+<div class="phab" id="v-hab"><div class="dentro cb"><h2>Habilidades técnicas</h2><p data-t="hab-texto" data-l="Habilidades: texto de abertura">Domínio prático das principais ferramentas do mercado criativo, para peças estáticas e produções audiovisuais.</p></div><ul class="lst">
+<li><div><h3 data-t="hab1-t" data-l="Habilidade 1: título">Design vetorial</h3><p data-t="hab1-d" data-l="Habilidade 1: descrição">CorelDRAW e Affinity Designer (by Canva), com estudos em Adobe Illustrator, para criar logotipos, ilustrações e cartazes institucionais.</p></div></li>
+<li><div><h3 data-t="hab2-t" data-l="Habilidade 2: título">Edição de imagem e IA</h3><p data-t="hab2-d" data-l="Habilidade 2: descrição">Affinity Designer, Canva e Adobe Photoshop com inteligência artificial para manipulação avançada, tratamento de fotos e criativos complexos.</p></div></li>
+<li><div><h3 data-t="hab3-t" data-l="Habilidade 3: título">Social media e vídeo</h3><p data-t="hab3-d" data-l="Habilidade 3: descrição">Canva para entregas rápidas de posts e programas de edição no celular e no computador, como o MAGIX VEGAS Pro, para propagandas, reels e vídeos institucionais.</p></div></li>
+<li><div><h3 data-t="hab4-t" data-l="Habilidade 4: título"></h3><p data-t="hab4-d" data-l="Habilidade 4: descrição"></p></div></li>
+<li><div><h3 data-t="hab5-t" data-l="Habilidade 5: título"></h3><p data-t="hab5-d" data-l="Habilidade 5: descrição"></p></div></li>
+<li><div><h3 data-t="hab6-t" data-l="Habilidade 6: título"></h3><p data-t="hab6-d" data-l="Habilidade 6: descrição"></p></div></li>
+</ul></div>
+<div class="pfor" id="v-for"><div class="dentro"><div class="cb"><h2>Formação</h2><p data-t="for-texto" data-l="Formação: texto de abertura">Combino o conhecimento estratégico da Administração com especializações práticas em design gráfico, edição audiovisual e criação de conteúdo digital.</p></div><ul class="lst">
+<li><b data-t="for1-a" data-l="Formação 1: período">2018 a 2024</b><div><h3 data-t="for1-t" data-l="Formação 1: título">Bacharelado em Administração</h3><p data-t="for1-d" data-l="Formação 1: descrição">Universidade Federal do Amazonas (UFAM). Gestão de projetos, organização de processos e visão estratégica de negócios.</p></div></li>
+<li><b data-t="for2-a" data-l="Formação 2: período">2025</b><div><h3 data-t="for2-t" data-l="Formação 2: título">Capacitação em Design Gráfico</h3><p data-t="for2-d" data-l="Formação 2: descrição">Cursos de Midjourney com Photoshop, certificados pela plataforma Cursa. Criação de artes avançadas unindo inteligência artificial e edição de imagem tradicional.</p></div></li>
+<li><b data-t="for3-a" data-l="Formação 3: período">2025</b><div><h3 data-t="for3-t" data-l="Formação 3: título">Certificações em Design Gráfico</h3><p data-t="for3-d" data-l="Formação 3: descrição">Cursos práticos de CorelDRAW (Clube do Design) para ilustração vetorial, pela plataforma Cursa.</p></div></li>
+<li><b data-t="for4-a" data-l="Formação 4: período"></b><div><h3 data-t="for4-t" data-l="Formação 4: título"></h3><p data-t="for4-d" data-l="Formação 4: descrição"></p></div></li>
+<li><b data-t="for5-a" data-l="Formação 5: período"></b><div><h3 data-t="for5-t" data-l="Formação 5: título"></h3><p data-t="for5-d" data-l="Formação 5: descrição"></p></div></li>
+<li><b data-t="for6-a" data-l="Formação 6: período"></b><div><h3 data-t="for6-t" data-l="Formação 6: título"></h3><p data-t="for6-d" data-l="Formação 6: descrição"></p></div></li>
+</ul></div></div>
+<div class="chama"><div class="dentro"><h2 data-t="obrigado" data-l="Mensagem final">Muito obrigado pela visita</h2><a class="bt amarelo" href="#contato">Pedir orçamento</a></div></div>
 </section>
 
 <section class="pg" id="p-contato">
