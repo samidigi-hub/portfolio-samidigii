@@ -9,7 +9,7 @@
 <meta property="og:title" content="SAMIDIGII – Portfólio de Renato Samias">
 <meta property="og:description" content="Design gráfico, web design e desenvolvimento de sistemas.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=5">
 <link rel="stylesheet" href="dados/cores.css">
 </head>
 <body>
@@ -107,7 +107,7 @@
 </defs></svg>
 
 <style>.gere{background:var(--tinta);color:#fff}.gere .dentro{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:4px}.gere b{flex:1 1 200px}.gere a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}</style>
-<div class="gere" id="gere" hidden><div class="dentro"><b>Só você vê esta barra</b><a href="painel.html#novo">Inserir trabalho</a><a href="painel.html">Editar ou excluir</a><a href="painel.html#cores">Cores</a><a href="painel.html#textos">Textos</a></div></div>
+<div class="gere" id="gere" hidden><div class="dentro"><b>Só você vê esta barra</b><a href="painel.html#novo">Inserir trabalho</a><a href="painel.html">Editar ou excluir</a><a href="painel.html#cores">Cores</a><a href="painel.html#textos">Editor visual</a></div></div>
 <main>
 <section class="pg" id="p-inicio">
 <style>
@@ -122,7 +122,7 @@
 <div class="hero"><div class="dentro">
   <div class="texto"><h1 data-t="hero-titulo" data-l="Título principal">Marcas, impressos, sites e sistemas por Renato Samias</h1>
   <p data-t="hero-texto" data-l="Texto abaixo do título">Designer gráfico, web designer e desenvolvedor. Atendo empresas e organizações sem fins lucrativos.</p>
-  <div class="acoes"><a class="bt amarelo" href="#portfolio">Ver trabalhos</a><a class="bt" href="#contato">Pedir orçamento</a></div></div>
+  <div class="acoes" data-m="hero-botoes"><a class="bt amarelo" href="#portfolio">Ver trabalhos</a><a class="bt" href="#contato">Pedir orçamento</a></div></div>
   <svg class="cena" viewBox="0 0 660 520" role="img" aria-label="Camisa, site, livro, caderno e post com a marca SAMIDIGII aplicada">
     <path fill="var(--amarelo)" d="M150 520 520 150l140 140v230z"/><path fill="var(--vermelho)" d="M0 520 210 310l210 210z"/>
     <svg x="252" y="24" width="390" height="259" style="--a:var(--vermelho);--b:var(--amarelo);--c:var(--azul)"><use href="#navegador"/></svg>
@@ -146,7 +146,7 @@
 </style>
 <div class="exp dentro">
   <div class="cab"><h2 data-t="exp-titulo" data-l="Título da experiência">Da arte impressa ao código</h2>
-  <p data-t="exp-texto" data-l="Texto sobre você">Sou técnico em Desenvolvimento de Sistemas e especialista em Design Gráfico. Crio a identidade de um projeto e também o site ou o sistema em que ela vai aparecer.</p></div>
+  <p data-t="exp-texto" data-l="Texto sobre você">Sou bacharel em Administração e estou cursando o técnico em Desenvolvimento de Sistemas e a pós-graduação em Design Gráfico. Crio a identidade de um projeto e também o site ou o sistema em que ela vai aparecer.</p></div>
   <div class="barras">
     <div class="barra b11"><b data-t="anos1" data-l="Tempo 1 (número)">11 anos</b><span data-t="anos1-texto" data-l="Tempo 1 (descrição)">de design como freelancer</span></div>
     <div class="barra b5"><b data-t="anos2" data-l="Tempo 2 (número)">5 anos</b><span data-t="anos2-texto" data-l="Tempo 2 (descrição)">de comunicação voluntária em instituições: divulgação, reuniões, atividades e homenagens</span></div>
@@ -168,7 +168,7 @@
 </style>
 <div class="dest dentro" id="destaques" hidden><div class="linha"><h2 data-t="dest-titulo" data-l="Título dos destaques">Trabalhos em destaque</h2><a class="bt vazado" href="#portfolio">Ver todo o portfólio</a></div><div class="obras" id="obras-destaque"></div></div>
 <div class="faz"><div class="dentro"><h2 data-t="faz-titulo" data-l="Título da lista de serviços">O que eu faço</h2><ul id="resumo"></ul></div></div>
-<div class="chama"><div class="dentro"><h2 data-t="chama-titulo" data-l="Chamada final">Conte o que você precisa criar</h2><a class="bt amarelo" href="#contato">Pedir orçamento</a></div></div>
+<div class="chama"><div class="dentro"><h2 data-t="chama-titulo" data-l="Chamada final">Conte o que você precisa criar</h2><a class="bt amarelo" data-m="chama-botao1" href="#contato">Pedir orçamento</a></div></div>
 </section>
 
 <section class="pg" id="p-servicos">
@@ -186,9 +186,9 @@
 @media(max-width:700px){.ong{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.serv article{grid-template-columns:minmax(0,1fr)}.serv svg{max-height:170px;order:-1}}
 </style>
-<div class="abre"><div class="dentro"><h1>Serviços</h1><p data-t="serv-texto" data-l="Texto de abertura">Para empresas, instituições e pessoas que precisam de um projeto novo ou de arte para o dia a dia.</p></div></div>
+<div class="abre"><div class="dentro"><h1 data-t="serv-titulo" data-l="Título da página">Serviços</h1><p data-t="serv-texto" data-l="Texto de abertura">Para empresas, instituições e pessoas que precisam de um projeto novo ou de arte para o dia a dia.</p></div></div>
 <div class="serv" id="servicos-lista"></div>
-<div class="ong dentro"><h2 data-t="ong-titulo" data-l="Título sobre organizações">Comunicação para organizações sem fins lucrativos</h2><div><p data-t="ong-texto1" data-l="Organizações: parágrafo 1">Há 5 anos cuido, como voluntário, da comunicação de instituições: posts de divulgação, avisos de reunião, registro de atividades e homenagens.</p><p data-t="ong-texto2" data-l="Organizações: parágrafo 2" style="margin:14px 0 22px">Se a sua organização precisa de arte para um evento ou de uma identidade própria, me conte como ela funciona.</p><a class="bt" href="#contato" data-serv="Comunicação para organização sem fins lucrativos">Falar sobre minha organização</a></div></div>
+<div class="ong dentro"><h2 data-t="ong-titulo" data-l="Título sobre organizações">Comunicação para organizações sem fins lucrativos</h2><div><p data-t="ong-texto1" data-l="Organizações: parágrafo 1">Há 5 anos cuido, como voluntário, da comunicação de instituições: posts de divulgação, avisos de reunião, registro de atividades e homenagens.</p><p data-t="ong-texto2" data-l="Organizações: parágrafo 2" style="margin:14px 0 22px">Se a sua organização precisa de arte para um evento ou de uma identidade própria, me conte como ela funciona.</p><a class="bt" data-m="ong-botao" href="#contato" data-serv="Comunicação para organização sem fins lucrativos">Falar sobre minha organização</a></div></div>
 </section>
 
 <section class="pg" id="p-portfolio">
@@ -238,23 +238,23 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 @media(max-width:700px){.eu .dentro,.pexp .lst div,.pfor .lst li{grid-template-columns:minmax(0,1fr)}.eu .tx{padding-bottom:0}.foto img{max-height:340px}}
 </style>
 <div class="eu"><div class="dentro">
-  <div class="tx"><h1>Portfólio</h1>
+  <div class="tx"><h1 data-t="port-titulo" data-l="Título da página">Portfólio</h1>
   <h2 data-t="eu-nome" data-l="Nome e função">Renato Samias Forte, designer gráfico e editor de vídeo</h2>
   <p data-t="eu-texto1" data-l="Apresentação: parágrafo 1">Aqui estão meus principais trabalhos de design gráfico, edição de vídeo e comunicação visual para instituições, redes sociais e clientes diversos. Atendo de forma 100% remota, com pontualidade, criatividade e organização visual.</p>
   <p data-t="eu-texto2" data-l="Apresentação: parágrafo 2">Tenho orgulho de atuar no Conselho Indígena do Povo Kokama da Amazônia e na Organização Geral das Comunidades, em Benjamin Constant, onde cuido da comunicação completa: vídeos, cartazes e propagandas.</p>
-  <div class="acoes"><button type="button" class="bt amarelo" data-vai="v-trab">Projetos</button><button type="button" class="bt" data-vai="v-exp">Experiência</button><button type="button" class="bt" data-vai="v-hab">Habilidades</button><button type="button" class="bt" data-vai="v-for">Formação</button></div></div>
+  <div class="acoes" data-m="eu-botoes"><button type="button" class="bt amarelo" data-vai="v-trab">Projetos</button><button type="button" class="bt" data-vai="v-exp">Experiência</button><button type="button" class="bt" data-vai="v-hab">Habilidades</button><button type="button" class="bt" data-vai="v-for">Formação</button></div></div>
   <div class="foto"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--amarelo)" d="M0 400 200 90l200 310z"/><path fill="var(--vermelho)" d="M200 400 330 200l70 108v92z"/></svg><img src="trabalhos/renato-samias.webp" width="448" height="670" alt="Renato Samias, de terno azul-escuro"></div>
 </div></div>
-<div class="dentro obras-t" id="v-trab"><h2>Projetos</h2><p style="margin-top:12px" data-t="port-texto" data-l="Texto acima dos trabalhos">Toque em um trabalho para ver as imagens, os vídeos e os PDFs.</p>
+<div class="dentro obras-t" id="v-trab"><h2 data-t="proj-titulo" data-l="Título dos projetos">Projetos</h2><p style="margin-top:12px" data-t="port-texto" data-l="Texto acima dos trabalhos">Toque em um trabalho para ver as imagens, os vídeos e os PDFs.</p>
 <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div><div class="obras pe-obras" id="obras"></div><p class="vazio" id="vazio" hidden></p></div>
-<div class="pexp dentro" id="v-exp"><h2>Experiência profissional</h2><ul class="lst">
+<div class="pexp dentro" id="v-exp"><h2 data-t="pexp-titulo" data-l="Título da experiência">Experiência profissional</h2><ul class="lst">
 <li><div><h3 data-t="exp1-t" data-l="Experiência 1: título">Designer gráfico freelancer</h3><p data-t="exp1-d" data-l="Experiência 1: descrição">Atendimento remoto a diversos clientes: peças para redes sociais, cartazes publicitários, logotipos comerciais e identidades visuais completas.</p></div></li>
 <li><div><h3 data-t="exp2-t" data-l="Experiência 2: título">Conselho Indígena do Povo Kokama da Amazônia</h3><p data-t="exp2-d" data-l="Experiência 2: descrição">Prestação de serviços e trabalho voluntário na comunicação: postagens para redes sociais, artes promocionais e edição de vídeos institucionais.</p></div></li>
 <li><div><h3 data-t="exp3-t" data-l="Experiência 3: título">Secretário e responsável visual</h3><p data-t="exp3-d" data-l="Experiência 3: descrição">Organização Geral das Comunidades Agricultores do Povo Indígena Kukama de Benjamin Constant-AM. Gestão da comunicação interna e produção de propagandas, cartazes e criativos oficiais.</p></div></li>
 <li><div><h3 data-t="exp4-t" data-l="Experiência 4: título"></h3><p data-t="exp4-d" data-l="Experiência 4: descrição"></p></div></li>
 <li><div><h3 data-t="exp5-t" data-l="Experiência 5: título"></h3><p data-t="exp5-d" data-l="Experiência 5: descrição"></p></div></li>
 </ul></div>
-<div class="phab" id="v-hab"><div class="dentro cb"><h2>Habilidades técnicas</h2><p data-t="hab-texto" data-l="Habilidades: texto de abertura">Domínio prático das principais ferramentas do mercado criativo, para peças estáticas e produções audiovisuais.</p></div><ul class="lst">
+<div class="phab" id="v-hab"><div class="dentro cb"><h2 data-t="phab-titulo" data-l="Título das habilidades">Habilidades técnicas</h2><p data-t="hab-texto" data-l="Habilidades: texto de abertura">Domínio prático das principais ferramentas do mercado criativo, para peças estáticas e produções audiovisuais.</p></div><ul class="lst">
 <li><div><h3 data-t="hab1-t" data-l="Habilidade 1: título">Design vetorial</h3><p data-t="hab1-d" data-l="Habilidade 1: descrição">CorelDRAW e Affinity Designer (by Canva), com estudos em Adobe Illustrator, para criar logotipos, ilustrações e cartazes institucionais.</p></div></li>
 <li><div><h3 data-t="hab2-t" data-l="Habilidade 2: título">Edição de imagem e IA</h3><p data-t="hab2-d" data-l="Habilidade 2: descrição">Affinity Designer, Canva e Adobe Photoshop com inteligência artificial para manipulação avançada, tratamento de fotos e criativos complexos.</p></div></li>
 <li><div><h3 data-t="hab3-t" data-l="Habilidade 3: título">Social media e vídeo</h3><p data-t="hab3-d" data-l="Habilidade 3: descrição">Canva para entregas rápidas de posts e programas de edição no celular e no computador, como o MAGIX VEGAS Pro, para propagandas, reels e vídeos institucionais.</p></div></li>
@@ -262,7 +262,7 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 <li><div><h3 data-t="hab5-t" data-l="Habilidade 5: título"></h3><p data-t="hab5-d" data-l="Habilidade 5: descrição"></p></div></li>
 <li><div><h3 data-t="hab6-t" data-l="Habilidade 6: título"></h3><p data-t="hab6-d" data-l="Habilidade 6: descrição"></p></div></li>
 </ul></div>
-<div class="pfor" id="v-for"><div class="dentro"><div class="cb"><h2>Formação</h2><p data-t="for-texto" data-l="Formação: texto de abertura">Combino o conhecimento estratégico da Administração com especializações práticas em design gráfico, edição audiovisual e criação de conteúdo digital.</p></div><ul class="lst">
+<div class="pfor" id="v-for"><div class="dentro"><div class="cb"><h2 data-t="pfor-titulo" data-l="Título da formação">Formação</h2><p data-t="for-texto" data-l="Formação: texto de abertura">Combino o conhecimento estratégico da Administração com especializações práticas em design gráfico, edição audiovisual e criação de conteúdo digital.</p></div><ul class="lst">
 <li><b data-t="for1-a" data-l="Formação 1: período">2018 a 2024</b><div><h3 data-t="for1-t" data-l="Formação 1: título">Bacharelado em Administração</h3><p data-t="for1-d" data-l="Formação 1: descrição">Universidade Federal do Amazonas (UFAM). Gestão de projetos, organização de processos e visão estratégica de negócios.</p></div></li>
 <li><b data-t="for2-a" data-l="Formação 2: período">2025</b><div><h3 data-t="for2-t" data-l="Formação 2: título">Capacitação em Design Gráfico</h3><p data-t="for2-d" data-l="Formação 2: descrição">Cursos de Midjourney com Photoshop, certificados pela plataforma Cursa. Criação de artes avançadas unindo inteligência artificial e edição de imagem tradicional.</p></div></li>
 <li><b data-t="for3-a" data-l="Formação 3: período">2025</b><div><h3 data-t="for3-t" data-l="Formação 3: título">Certificações em Design Gráfico</h3><p data-t="for3-d" data-l="Formação 3: descrição">Cursos práticos de CorelDRAW (Clube do Design) para ilustração vetorial, pela plataforma Cursa.</p></div></li>
@@ -270,7 +270,7 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 <li><b data-t="for5-a" data-l="Formação 5: período"></b><div><h3 data-t="for5-t" data-l="Formação 5: título"></h3><p data-t="for5-d" data-l="Formação 5: descrição"></p></div></li>
 <li><b data-t="for6-a" data-l="Formação 6: período"></b><div><h3 data-t="for6-t" data-l="Formação 6: título"></h3><p data-t="for6-d" data-l="Formação 6: descrição"></p></div></li>
 </ul></div></div>
-<div class="chama"><div class="dentro"><h2 data-t="obrigado" data-l="Mensagem final">Muito obrigado pela visita</h2><a class="bt amarelo" href="#contato">Pedir orçamento</a></div></div>
+<div class="chama"><div class="dentro"><h2 data-t="obrigado" data-l="Mensagem final">Muito obrigado pela visita</h2><a class="bt amarelo" data-m="chama-botao2" href="#contato">Pedir orçamento</a></div></div>
 </section>
 
 <section class="pg" id="p-contato">
@@ -284,13 +284,13 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 @media(max-width:860px){.cont{grid-template-columns:minmax(0,1fr)}.cont .esq,.cont form{padding-inline:20px}}
 </style>
 <div class="cont">
-  <div class="esq"><h1>Contato</h1><p data-t="cont-texto" data-l="Texto de abertura">Escreva pelo WhatsApp e diga o que você precisa, para quando e em que formato.</p><dl id="contatos"></dl></div>
-  <form id="pedido"><h2>Monte seu pedido</h2>
+  <div class="esq"><h1 data-t="cont-titulo" data-l="Título da página">Contato</h1><p data-t="cont-texto" data-l="Texto de abertura">Escreva pelo WhatsApp e diga o que você precisa, para quando e em que formato.</p><dl id="contatos"></dl></div>
+  <form id="pedido"><h2 data-t="ped-titulo" data-l="Título do formulário">Monte seu pedido</h2>
     <label>Seu nome<input id="f-nome" autocomplete="name"></label>
     <label>Serviço<select id="f-servico"></select></label>
     <label>O que você precisa<textarea id="f-texto" placeholder="Ex.: camisa para um evento, 40 unidades, arte frente e costas"></textarea></label>
     <a class="bt" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-    <p>O botão abre o WhatsApp com a mensagem pronta. Você confere e envia por lá.</p>
+    <p data-t="ped-texto" data-l="Aviso do formulário">O botão abre o WhatsApp com a mensagem pronta. Você confere e envia por lá.</p>
   </form>
 </div>
 </section>
@@ -299,13 +299,16 @@ dialog::backdrop{background:rgba(16,36,58,.86)}
 <style>
 footer{background:var(--tinta);color:#fff}
 footer .dentro{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:32px;font-size:16px}
-footer svg{width:84px;height:70px}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+footer svg{width:84px;height:70px}[data-t]{overflow-wrap:break-word}
+.fora{display:none!important}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
 </style>
 <footer><div class="dentro"><svg aria-hidden="true"><use href="#logo"/></svg><p><b data-t="rod-nome" data-l="Seu nome">Renato Samias</b><br><span data-t="rod-texto" data-l="Sua descrição">Design gráfico, web design e desenvolvimento de sistemas</span></p><div><span id="redes"></span><a href="painel.html">Acesso do autor</a></div></div></footer>
 <dialog id="janela" aria-labelledby="j-titulo"><div class="ver" id="ver"></div></dialog>
 <noscript><p style="padding:20px">Ative o JavaScript para ver o portfólio.</p></noscript>
-<script src="servicos.js"></script>
+<script src="comum.js?v=5"></script>
+<script src="servicos.js?v=5"></script>
 <script src="dados/textos.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

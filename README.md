@@ -11,7 +11,7 @@ Site de Renato Samias: página inicial, serviços, portfólio e contato.
 1. Clique em **Acesso do autor**, no rodapé do site (ou abra `painel.html`).
 2. Siga os passos da tela para criar a chave de acesso no GitHub. Marque só este repositório e a permissão **Contents: Read and write**.
 3. Use **Inserir trabalho**, **Editar** ou **Excluir**. Cada mudança vira um commit e aparece no site em cerca de 1 minuto.
-4. Na aba **Cores**, cole os códigos da nova paleta. Na aba **Textos**, edite os textos de todas as páginas.
+4. Na aba **Editor visual**, clique nos textos da prévia para editar, mover e selecionar vários. Na aba **Cores**, cole os códigos da nova paleta. A prévia muda na hora; o site só muda quando você clica em **Salvar no site**.
 
 Só quem tem a chave consegue mudar o site. Se a chave vazar, apague-a em **GitHub > Settings > Developer settings > Personal access tokens** e crie outra.
 
