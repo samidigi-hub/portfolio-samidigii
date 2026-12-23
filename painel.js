@@ -9,10 +9,10 @@ let repo='',chave='',ramo='main',commit='',dados={contato:{},trabalhos:[]},atual
 // ---------- avisos e telas ----------
 let relogio;
 function aviso(t,erro=false,fica=false){clearTimeout(relogio);const a=$('aviso');a.hidden=!t;a.textContent=t||'';a.className=erro?'erro':'';if(t&&!erro&&!fica)relogio=setTimeout(()=>a.hidden=true,9000)}
-function tela(n){for(const x of['entrar','t-lista','t-form','t-contatos'])$(x).hidden=x!==n;$('sair').hidden=n==='entrar';scrollTo(0,0)}
+function tela(n){for(const x of['entrar','t-lista','t-form','t-cores','t-textos','t-contatos'])$(x).hidden=x!==n;$('sair').hidden=$('abas').hidden=n==='entrar';document.querySelectorAll('[data-aba]').forEach(b=>b.dataset.aba===(n==='t-form'?'t-lista':n)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(n!=='t-cores')pintar(dados.cores);scrollTo(0,0)}
 async function fazendo(t,f){
-  if(ocupado)return;ocupado=true;document.querySelectorAll('main button').forEach(b=>b.disabled=true);aviso(t,false,true);
-  try{await f()}catch(e){aviso(e.message||String(e),true)}finally{ocupado=false;document.querySelectorAll('main button').forEach(b=>b.disabled=false)}
+  if(ocupado)return;ocupado=true;document.querySelectorAll('main button,#abas button').forEach(b=>b.disabled=true);aviso(t,false,true);
+  try{await f()}catch(e){aviso(e.message||String(e),true)}finally{ocupado=false;document.querySelectorAll('main button,#abas button').forEach(b=>b.disabled=false)}
 }
 
 // ---------- GitHub ----------
@@ -32,17 +32,17 @@ async function carregar(){
   let d;
   try{const a=await api(`/contents/${DADOS}?ref=${commit}`);d=JSON.parse(a.content?lerB64(a.content):lerB64((await api('/git/blobs/'+a.sha)).content))}
   catch(e){if(e.status===404)throw new Error('Este repositório não tem os arquivos do site (falta dados/portfolio.json). Envie os arquivos do site primeiro.');if(e instanceof SyntaxError)throw new Error('O arquivo dados/portfolio.json está com erro de escrita. Restaure a versão anterior no GitHub.');throw e}
-  return{contato:d.contato||{},trabalhos:Array.isArray(d.trabalhos)?d.trabalhos:[]};
+  return{...d,contato:d.contato||{},trabalhos:Array.isArray(d.trabalhos)?d.trabalhos:[]};
 }
 // Grava tudo em um único commit. "muda" recebe os dados mais recentes e devolve os caminhos a apagar.
-async function gravar(msg,novos,muda){
+async function gravar(msg,novos,muda,gera){
   const blobs=[];
   for(const[i,n]of novos.entries()){aviso(`Enviando arquivo ${i+1} de ${novos.length}…`,false,true);blobs.push({path:n.path,mode:'100644',type:'blob',sha:(await api('/git/blobs',{method:'POST',body:{content:await b64(n.file),encoding:'base64'}})).sha})}
   aviso('Salvando no GitHub…',false,true);
   for(let t=0;;t++){
     const d=await carregar(),apagar=[...new Set(muda(d)||[])],usados=JSON.stringify(d.trabalhos);
     const base=await api('/git/commits/'+commit),arv=await api(`/git/trees/${base.tree.sha}?recursive=1`),tem=new Set(arv.tree.map(x=>x.path));
-    const tree=[...blobs,...apagar.filter(p=>/^trabalhos\/[^/]+$/.test(p)&&tem.has(p)&&!usados.includes(JSON.stringify(p))).map(path=>({path,mode:'100644',type:'blob',sha:null})),{path:DADOS,mode:'100644',type:'blob',content:JSON.stringify(d,null,2)+'\n'}];
+    const tree=[...blobs,...apagar.filter(p=>/^trabalhos\/[^/]+$/.test(p)&&tem.has(p)&&!usados.includes(JSON.stringify(p))).map(path=>({path,mode:'100644',type:'blob',sha:null})),{path:DADOS,mode:'100644',type:'blob',content:JSON.stringify(d,null,2)+'\n'},...(gera?[{mode:'100644',type:'blob',...gera(d)}]:[])];
     const a=await api('/git/trees',{method:'POST',body:{base_tree:base.tree.sha,tree}});
     const c=await api('/git/commits',{method:'POST',body:{message:msg,tree:a.sha,parents:[commit]}});
     try{await api('/git/refs/heads/'+rota(ramo),{method:'PATCH',body:{sha:c.sha,force:false}})}catch(e){if(e.status===422&&t<2)continue;throw e}
@@ -57,6 +57,9 @@ const pega=k=>{try{return sessionStorage.getItem(k)||localStorage.getItem(k)||''
 async function entrar(){
   const r=await api('');if(r.archived)throw new Error('Este repositório está arquivado no GitHub e não aceita mudanças.');
   ramo=r.default_branch;dados=await carregar();$('chave').value='';listar();tela('t-lista');aviso('');
+  const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(editar|excluir)-(.+)$/),t=m&&dados.trabalhos.find(x=>x.id===m[2]);
+  history.replaceState(null,'',location.pathname);
+  if(h==='novo')abrir(null);else if(h==='cores')abreCores();else if(h==='textos')await abreTextos();else if(t)(m[1]==='editar'?abrir:excluir)(t);
 }
 $('entrar').onsubmit=e=>{e.preventDefault();fazendo('Entrando…',async()=>{
   repo=$('repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\.git$|\/$/g,'');chave=$('chave').value.trim();
@@ -93,7 +96,7 @@ $('novo').onclick=()=>abrir(null);
 document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=()=>{tela('t-lista');aviso('')});
 function abrir(t){
   atual=t;midias=(t?.midias||[]).map(m=>({...m}));capaNova=null;capaAtual=t?.capa||'';$('t-form').reset();
-  $('form-t').textContent=t?'Editar trabalho':'Adicionar trabalho';
+  $('form-t').textContent=t?'Editar trabalho':'Inserir trabalho';
   $('cats').replaceChildren(...[...new Set([...CATS,...dados.trabalhos.map(x=>x.categoria)])].filter(Boolean).map(c=>el('option',{value:c})));
   for(const k of['titulo','categoria','ano','cliente','descricao'])$(k).value=t?.[k]||'';
   if(!t)$('ano').value=new Date().getFullYear();
@@ -157,10 +160,53 @@ $('t-form').onsubmit=e=>{e.preventDefault();if($('link').value.trim()&&!juntarLi
 
 // ---------- contatos ----------
 const CC=['whatsapp','email','instagram','facebook','github'];
-$('b-contatos').onclick=()=>{for(const k of CC)$('c-'+k).value=dados.contato[k]||'';tela('t-contatos');aviso('')};
+const abreContatos=()=>{for(const k of CC)$('c-'+k).value=dados.contato[k]||'';tela('t-contatos');aviso('')};
 $('t-contatos').onsubmit=e=>{e.preventDefault();const c=Object.fromEntries(CC.map(k=>[k,$('c-'+k).value.trim()]));c.whatsapp=c.whatsapp.replace(/\D/g,'');
   if(c.whatsapp.length<12){aviso('Escreva o WhatsApp completo, com 55 e o DDD. Exemplo: 55 97 90000-0000.',true);return}
   fazendo('Salvando…',async()=>{await gravar('Atualiza contatos',[],d=>{d.contato={...d.contato,...c}});tela('t-lista');aviso('Contatos salvos. O site atualiza em cerca de 1 minuto.')})};
+
+// ---------- cores ----------
+const PAD={azul:'#018BE0',vermelho:'#E0011B',amarelo:'#E0C601',tinta:'#10243A'};
+const NC={azul:['Cor principal','Topo, abertura das páginas e contato'],vermelho:['Cor secundária','Blocos de serviço e chamada final'],amarelo:['Cor de destaque','Botões e faixas'],tinta:['Cor dos textos','Letras, botões escuros e rodapé']};
+const hex=v=>{const m=String(v).trim().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);if(!m)return'';const h=m[1].length===3?m[1].replace(/./g,'$&$&'):m[1];return'#'+h.toUpperCase()};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contra=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const letra=(f,t)=>contra('#FFFFFF',f)>=3?'#FFFFFF':t;
+function regras(c){c={...PAD,...c};const r={};for(const k in PAD){r['--'+k]=hex(c[k])||PAD[k]}for(const k of['azul','vermelho','amarelo'])r['--no-'+k]=letra(r['--'+k],r['--tinta']);return r}
+function pintar(c){const r=regras(c);for(const k in r)document.documentElement.style.setProperty(k,r[k])}
+$('cores').replaceChildren(...Object.entries(NC).map(([k,[n,d]])=>{const i=el('input',{type:'color',id:'cp-'+k,ariaLabel:'Escolher '+n.toLowerCase()}),t=el('input',{id:'ct-'+k,maxLength:7,spellcheck:false});
+  i.oninput=()=>{t.value=i.value.toUpperCase();amostra()};t.oninput=()=>{const h=hex(t.value);if(h){i.value=h.toLowerCase();amostra()}};
+  return el('div',{className:'cor'},i,el('label',{},n,t),el('small',{textContent:d}))}));
+const lerCores=()=>Object.fromEntries(Object.keys(PAD).map(k=>[k,hex($('ct-'+k).value)]));
+function porCores(c){for(const k in PAD){const h=hex((c||{})[k])||PAD[k];$('ct-'+k).value=h;$('cp-'+k).value=h.toLowerCase()}amostra()}
+function amostra(){const c=lerCores(),r=regras(c);pintar(c);$('amostra').replaceChildren(...Object.keys(PAD).map(k=>{const e=el('div',{textContent:NC[k][0]});e.style.background=r['--'+k];e.style.color=k==='tinta'?'#fff':r['--no-'+k];return e}))}
+function abreCores(){tela('t-cores');$('cola').value='';porCores(dados.cores);aviso('')}
+$('b-cola').onclick=()=>{const l=($('cola').value.match(/#?\b(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)||[]).map(hex).filter(Boolean);
+  if(!l.length){aviso('Não encontrei nenhum código. Use o formato #018BE0, separando por vírgula ou espaço.',true);return}
+  const c=lerCores();Object.keys(PAD).forEach((k,i)=>{if(l[i])c[k]=l[i]});porCores(c);aviso(`${Math.min(4,l.length)} ${l.length>1?'cores aplicadas':'cor aplicada'} na prévia. Clique em “Salvar cores” para mudar o site.`)};
+$('cola').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('b-cola').click()}};
+$('b-orig').onclick=()=>porCores(PAD);
+$('t-cores').onsubmit=e=>{e.preventDefault();const c=lerCores(),ruim=Object.keys(c).find(k=>!c[k]);
+  if(ruim){aviso(`O código em “${NC[ruim][0]}” não está certo. Use o formato #018BE0.`,true);return}
+  if(contra('#FFFFFF',c.tinta)<4.5){aviso('A cor dos textos está clara demais para ler no fundo branco. Escolha um tom mais escuro.',true);return}
+  fazendo('Salvando…',async()=>{await gravar('Muda as cores do site',[],d=>{d.cores=c},()=>({path:'dados/cores.css',content:`/* Gerado pelo painel. Para mudar as cores, use painel.html */\n:root{${Object.entries(regras(c)).map(x=>x.join(':')).join(';')}}\n`}));tela('t-lista');aviso('Cores salvas. O site atualiza em cerca de 1 minuto.')})};
+
+// ---------- textos ----------
+let campos=[];
+const NP={'p-inicio':'Página inicial','p-servicos':'Página Serviços','p-portfolio':'Página Portfólio','p-contato':'Página Contato'};
+async function abreTextos(){
+  const r=await fetch('index.html',{cache:'no-store'});if(!r.ok)throw new Error('Não consegui ler os textos do site. Atualize a página e tente de novo.');
+  const doc=new DOMParser().parseFromString(await r.text(),'text/html'),tx=dados.textos||{},g={};campos=[];
+  const campo=(id,rot,val,orig,ler)=>{const a=el('textarea',{id,value:val,rows:1,maxLength:900});a.placeholder=orig;campos.push({a,orig,ler});return el('label',{},rot,a)};
+  for(const e of doc.querySelectorAll('[data-t]')){const k=e.dataset.t,o=e.textContent.trim().replace(/\s+/g,' '),s=NP[e.closest('section')?.id]||'Rodapé';(g[s]??=[]).push(campo('x-'+k,e.dataset.l,tx[k]||o,o,(t,v)=>{if(v&&v!==o)t[k]=v}))}
+  const bloco=(n,f)=>el('fieldset',{},el('legend',{textContent:n}),...f);
+  const sv=window.SERVICOS.map((s,i)=>{const n={...s,...((tx.servicos||[])[i]||{})},p=(k,rot,ls)=>campo(`s-${i}-${k}`,rot,ls?n[k].join('\n'):n[k],ls?s[k].join('\n'):s[k],(t,v)=>{const x=ls?v.split('\n').map(y=>y.trim()).filter(Boolean):v;if(k==='t'?v!==s.t:v&&String(x)!==String(s[k]))((t.servicos??=window.SERVICOS.map(()=>({})))[i])[k]=x});
+    return bloco('Serviço: '+(n.t||s.t+' (escondido)'),[p('t','Título (vazio esconde o serviço)'),p('r','Resumo na página inicial'),p('d','Descrição'),p('i','Itens, um por linha',true)])});
+  $('textos').replaceChildren(...Object.entries(g).map(([n,f])=>bloco(n,f)),...sv);tela('t-textos');aviso('');
+}
+$('t-textos').onsubmit=e=>{e.preventDefault();const t={};for(const c of campos)c.ler(t,c.a.value.trim());
+  fazendo('Salvando…',async()=>{await gravar('Edita os textos do site',[],d=>{d.textos=t},()=>({path:'dados/textos.js',content:`// Gerado pelo painel. Para mudar os textos, use painel.html\nwindow.TEXTOS=${JSON.stringify(t,null,1).replace(/</g,'\\u003c')};\n`}));tela('t-lista');aviso('Textos salvos. O site atualiza em cerca de 1 minuto.')})};
+document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>({'t-lista':()=>{tela('t-lista');aviso('')},'t-cores':abreCores,'t-textos':()=>fazendo('Abrindo os textos…',abreTextos),'t-contatos':abreContatos})[b.dataset.aba]());
 
 if(pega('sam-chave')&&pega('sam-repo')){repo=pega('sam-repo');chave=pega('sam-chave');fazendo('Entrando…',entrar)}
 }

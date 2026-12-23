@@ -9,11 +9,12 @@
 <title>Painel do portfólio – SAMIDIGII</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="dados/cores.css">
 <style>
-.topo{background:var(--azul);color:#fff}.topo .dentro{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.topo{background:var(--azul);color:var(--no-azul)}.topo .dentro{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
 .topo svg{width:76px;height:63px;display:block}.topo h1{font-size:clamp(22px,3vw,32px);flex:1}
 main{padding-block:32px 80px}
-#aviso{position:sticky;top:0;z-index:5;padding:14px 20px;font-weight:600;background:var(--amarelo)}#aviso.erro{background:var(--vermelho);color:#fff}
+#aviso{position:sticky;top:0;z-index:5;padding:14px 20px;font-weight:600;background:#FFF1A8;color:#10243A}#aviso.erro{background:#B00015;color:#fff}
 form{display:grid;gap:18px}
 #entrar{max-width:640px}#entrar ol{margin:0;padding-left:1.3em}#entrar li{margin-bottom:8px}
 .check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--azul);flex:none}
@@ -26,9 +27,15 @@ form{display:grid;gap:18px}
 .perigo{background:#fff;color:#B00015;border-color:#B00015}.perigo:hover{background:#B00015;color:#fff}
 @media(max-width:760px){#lista li{grid-template-columns:72px minmax(0,1fr)}.mini{width:72px;height:60px}#lista .acoes{grid-column:1/-1}}
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:700px){.dois{grid-template-columns:minmax(0,1fr)}}
-#solta{border:3px dashed var(--azul);background:var(--claro);padding:28px 20px;text-align:center}#solta.sobre{background:var(--amarelo)}#solta p{margin:10px auto 0;font-size:15px}
+#solta{border:3px dashed var(--azul);background:var(--claro);padding:28px 20px;text-align:center}#solta.sobre{outline:4px solid var(--tinta)}#solta p{margin:10px auto 0;font-size:15px}
 #midias{list-style:none;margin:0;padding:0;display:grid;gap:8px}#midias li{display:flex;gap:14px;align-items:center;border:1px solid var(--linha);padding:8px}#midias span{flex:1;overflow-wrap:anywhere;font-size:15px}
 .junta{display:flex;gap:10px;align-items:end}.junta label{flex:1}@media(max-width:520px){.junta{flex-direction:column;align-items:stretch}}
+#abas{background:var(--claro);border-bottom:2px solid var(--tinta)}#abas .dentro{display:flex;flex-wrap:wrap;gap:0 6px}
+#abas button{min-height:52px;padding:8px 16px;border:0;border-bottom:5px solid transparent;background:none;color:var(--tinta);font:700 17px Inter,sans-serif;cursor:pointer}#abas button:hover{background:#fff}#abas button[aria-current]{border-color:var(--azul)}
+@media(max-width:520px){#abas button{padding:8px 10px;font-size:16px}}
+.cor{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:end}.cor input[type=color]{padding:3px;cursor:pointer}.cor small{grid-column:1/-1;font-size:14px;margin-top:4px}
+#amostra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#amostra div{padding:22px 14px;font-weight:700;overflow-wrap:anywhere}@media(max-width:560px){#amostra{grid-template-columns:1fr 1fr}}
+fieldset{border:0;border-top:2px solid var(--tinta);margin:14px 0 0;padding:18px 0 0;display:grid;gap:16px}legend{font-weight:800;font-size:21px;padding:0 12px 0 0}#t-textos textarea{min-height:52px;field-sizing:content}
 dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(--tinta)}dialog::backdrop{background:rgba(16,36,58,.8)}dialog p{margin:14px 0 22px}
 #capa-v{margin-top:10px;max-height:160px;width:auto;display:block}
 </style>
@@ -105,11 +112,12 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 <symbol id="marca" viewBox="0 0 562.584 380"><use href="#logo" width="562.584" height="466.707"/></symbol>
 </defs></svg>
 <header class="topo"><div class="dentro"><svg aria-hidden="true"><use href="#logo"/></svg><h1>Painel do portfólio</h1><div class="acoes"><a class="bt p" href="index.html#portfolio">Ver site</a><button class="bt p" id="sair" type="button" hidden>Sair</button></div></div></header>
+<nav id="abas" aria-label="Áreas do painel" hidden><div class="dentro"><button type="button" data-aba="t-lista">Trabalhos</button><button type="button" data-aba="t-cores">Cores</button><button type="button" data-aba="t-textos">Textos</button><button type="button" data-aba="t-contatos">Contatos</button></div></nav>
 <div id="aviso" role="status" hidden></div>
 <main class="dentro">
 <form id="entrar">
-  <h2>Entrar com o GitHub</h2>
-  <p>O painel usa uma chave de acesso do GitHub, criada por você, para gravar os trabalhos no repositório do site.</p>
+  <h2>Acesso só do autor</h2>
+  <p>Para mudar o site é preciso uma chave criada na sua conta do GitHub. Sem ela, ninguém consegue publicar, editar ou excluir.</p>
   <ol><li>Abra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">página de nova chave no GitHub</a>.</li>
   <li>Em “Repository access”, escolha “Only select repositories” e marque só o repositório deste site.</li>
   <li>Em “Permissions”, adicione “Contents” com “Read and write”.</li>
@@ -122,12 +130,13 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 </form>
 
 <section id="t-lista" hidden>
-  <div class="barra"><h2>Meus trabalhos</h2><div><button class="bt vazado" id="b-contatos" type="button">Editar contatos</button><button class="bt" id="novo" type="button">Adicionar trabalho</button></div></div>
-  <ul id="lista"></ul><p id="nada" hidden>Nenhum trabalho publicado. Use “Adicionar trabalho” para começar.</p>
+  <div class="barra"><h2>Meus trabalhos</h2><div><button class="bt" id="novo" type="button">Inserir trabalho</button></div></div>
+  <p style="margin-bottom:20px">Para trocar ou tirar só uma imagem ou PDF, use “Editar”. “Excluir” tira o trabalho inteiro do site.</p>
+  <ul id="lista"></ul><p id="nada" hidden>Nenhum trabalho publicado. Use “Inserir trabalho” para começar.</p>
 </section>
 
 <form id="t-form" hidden>
-  <h2 id="form-t">Adicionar trabalho</h2>
+  <h2 id="form-t">Inserir trabalho</h2>
   <label>Título<input id="titulo" required maxlength="120"></label>
   <div class="dois">
     <label>Categoria<input id="categoria" list="cats" required maxlength="60"></label>
@@ -136,7 +145,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
   <datalist id="cats"></datalist>
   <label>Cliente ou organização (opcional)<input id="cliente" maxlength="120"></label>
   <label>Descrição (opcional)<textarea id="descricao" maxlength="1500"></textarea></label>
-  <div id="solta"><label class="bt" for="arquivos">Escolher arquivos</label><input id="arquivos" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.mp4,.webm"><p>Ou arraste para cá. PNG, JPEG, WebP, SVG, GIF, PDF, MP4 ou WebM, até 25 MB cada.</p></div>
+  <div id="solta"><label class="bt" for="arquivos">Escolher imagens, PDFs ou vídeos</label><input id="arquivos" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.mp4,.webm"><p>Ou arraste para cá. PNG, JPEG, WebP, SVG, GIF, PDF, MP4 ou WebM, até 25 MB cada.</p></div>
   <div class="junta"><label>Link de vídeo ou página (YouTube, Vimeo, Instagram, site)<input id="link" type="url" placeholder="https://"></label><button class="bt vazado" id="b-link" type="button">Adicionar link</button></div>
   <ul id="midias"></ul>
   <label>Imagem de capa (opcional)<input id="capa" type="file" accept=".png,.jpg,.jpeg,.webp"></label>
@@ -145,6 +154,22 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
   <label class="check"><input type="checkbox" id="destaque">Mostrar na página inicial</label>
   <label class="check"><input type="checkbox" id="reduz" checked>Reduzir imagens grandes para o site abrir rápido</label>
   <div class="acoes"><button class="bt" id="publicar">Publicar</button><button class="bt vazado" type="button" data-volta>Cancelar</button></div>
+</form>
+
+<form id="t-cores" hidden>
+  <h2>Cores do site</h2>
+  <div class="junta"><label>Colar códigos da paleta<input id="cola" placeholder="#018BE0, #E0011B, #E0C601" autocapitalize="off" spellcheck="false"></label><button class="bt vazado" id="b-cola" type="button">Usar códigos</button></div>
+  <p style="font-size:15px;margin-top:-8px">A ordem é: principal, secundária, destaque e textos. O quarto código é opcional.</p>
+  <div class="dois" id="cores"></div>
+  <div id="amostra" aria-label="Prévia das cores"></div>
+  <p>A cor da letra sobre cada fundo muda sozinha para continuar legível. Esta página já mostra a prévia, e o site só muda quando você salvar.</p>
+  <div class="acoes"><button class="bt">Salvar cores</button><button class="bt vazado" id="b-orig" type="button">Usar cores originais</button><button class="bt vazado" type="button" data-volta>Cancelar</button></div>
+</form>
+
+<form id="t-textos" hidden>
+  <h2>Textos do site</h2><p>Campo vazio volta ao texto original. Para títulos e descrições dos trabalhos, use a aba Trabalhos, em “Editar”.</p>
+  <div id="textos"></div>
+  <div class="acoes"><button class="bt">Salvar textos</button><button class="bt vazado" type="button" data-volta>Cancelar</button></div>
 </form>
 
 <form id="t-contatos" hidden>
@@ -158,6 +183,7 @@ dialog{border:0;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(-
 </form>
 </main>
 <dialog id="conf"><h2>Excluir trabalho?</h2><p id="conf-t"></p><div class="acoes"><button class="bt perigo" id="conf-s" type="button">Excluir</button><button class="bt vazado" id="conf-n" type="button">Manter</button></div></dialog>
+<script src="servicos.js"></script>
 <script src="painel.js"></script>
 </body>
 </html>

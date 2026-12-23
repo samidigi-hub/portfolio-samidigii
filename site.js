@@ -1,16 +1,14 @@
 {
-// Os textos dos serviços ficam aqui. Os trabalhos e contatos ficam em dados/portfolio.json (edite pelo painel.html).
-const SERVICOS=[
- {t:'Identidade visual',r:'Marca, tipografia, cores e aplicações',d:'A marca da sua empresa ou instituição e as regras para usá-la do mesmo jeito em todo lugar.',i:['Criação de marca','Escolha de tipos e cores','Aplicações em papel, tecido e tela'],f:'v',s:'livro',c:['#fff','#E0C601','#10243A']},
- {t:'Camisas',r:'Eventos, equipes e uniformes',d:'Arte de frente e costas para equipe, evento, turma ou instituição.',i:['Uniformes','Camisas de evento','Arquivo pronto para a estamparia'],f:'a',s:'camisa',c:['#fff','#E0011B','#018BE0']},
- {t:'Livros e cadernos',r:'Capas, miolo e apostilas',d:'Capa de livro, projeto de caderno e diagramação de material para ler ou imprimir.',i:['Capa de livro','Elaboração de cadernos','Apostilas em PDF'],f:'t',s:'caderno',c:['#018BE0','#E0C601','#fff']},
- {t:'Redes sociais',r:'Posts e capas para Instagram e Facebook',d:'Peças para divulgar, avisar e homenagear, no tamanho certo de cada rede.',i:['Capa do Facebook e do Instagram','Posts de divulgação','Reuniões, atividades e homenagens'],f:'c',s:'celular',c:['#E0011B','#018BE0','#fff']},
- {t:'Web design e sites',r:'Páginas que abrem bem no celular',d:'Desenho e construção de páginas para apresentar sua empresa, projeto ou evento.',i:['Site institucional','Página de divulgação','Portfólio'],f:'a',s:'navegador',c:['#018BE0','#E0011B','#E0C601']},
- {t:'Sistemas',r:'Cadastro, controle e rotinas da organização',d:'Sistemas sob medida para tirar cadastro e controle do papel.',i:['Cadastro de pessoas','Emissão de carteirinhas e fichas','Controle em planilhas'],f:'v',s:'sistema',c:['#018BE0','#E0C601','#E0011B']}
-];
+const TX=window.TEXTOS||{},esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// Textos mudados no painel entram no lugar dos originais; serviço com título vazio fica escondido.
+const SERVICOS=window.SERVICOS.map((s,i)=>{const n=(TX.servicos||[])[i]||{};return{...s,...n,t:esc(n.t??s.t),r:esc(n.r??s.r),d:esc(n.d??s.d),i:(n.i??s.i).map(esc)}}).filter(s=>s.t);
+for(const e of document.querySelectorAll('[data-t]'))if(TX[e.dataset.t])e.textContent=TX[e.dataset.t];
+{const n=k=>parseFloat((document.querySelector(`[data-t=${k}]`).textContent.match(/\d+/)||[])[0]),p=n('anos2')/n('anos1');if(p>0)document.querySelector('.b5').style.setProperty('--p',Math.min(100,Math.max(38,p*100))+'%')}
 const $=i=>document.getElementById(i);
 const el=(t,p={},...f)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...f.filter(x=>x!=null));return e};
 const seguro=u=>{try{const x=new URL(u,location.href);return /^https?:|^file:/.test(x.protocol)?x.href:''}catch{return''}};
+let dono=false;try{dono=!!(sessionStorage.getItem('sam-chave')||localStorage.getItem('sam-chave'))}catch{}
+$('gere').hidden=!dono;
 let dados={contato:{whatsapp:'5597981014086',github:'https://github.com/samidigi-hub'},trabalhos:[]},filtro='';
 
 $('resumo').innerHTML=SERVICOS.map(s=>`<li><a href="#servicos"><h3>${s.t}</h3><span>${s.r}</span></a></li>`).join('');
@@ -78,6 +76,7 @@ function abrir(t){
   const ms=t.midias||[],info=[t.cliente,t.categoria,t.ano].filter(Boolean).join(', ');
   const cp=t.capa&&!ms.some(m=>m.tipo==='imagem'||m.tipo==='video'||yt(m.src||'')||vm(m.src||''))?midia({tipo:'imagem',src:t.capa},t):null;
   $('ver').replaceChildren(el('div',{className:'cab'},el('div',{},el('h2',{id:'j-titulo',textContent:t.titulo}),el('p',{textContent:info,style:'margin-top:8px'})),el('button',{type:'button',className:'bt',textContent:'Fechar',onclick:()=>J.close()})));
+  if(dono)$('ver').append(el('div',{className:'acoes'},el('a',{className:'bt amarelo',href:'painel.html#editar-'+t.id,textContent:'Editar imagens e textos'}),el('a',{className:'bt vazado',href:'painel.html#excluir-'+t.id,textContent:'Excluir trabalho'})));
   if(t.descricao)$('ver').append(el('p',{textContent:t.descricao,style:'white-space:pre-line'}));
   $('ver').append(...ms.filter(m=>m.tipo==='pdf'||m.tipo==='link'?!yt(m.src)&&!vm(m.src):false).map(m=>midia(m,t)).filter(Boolean),...(cp?[cp]:[]),...ms.filter(m=>!(m.tipo==='pdf'||m.tipo==='link')||yt(m.src)||vm(m.src)).map(m=>midia(m,t)).filter(Boolean));
   J.showModal();J.scrollTop=0;
