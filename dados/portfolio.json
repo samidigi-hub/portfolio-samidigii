@@ -8,6 +8,23 @@
   },
   "trabalhos": [
     {
+      "id": "post-de-mensagens-my0hqznu",
+      "titulo": "Post de mensagens",
+      "categoria": "Redes sociais",
+      "ano": "2026",
+      "cliente": "",
+      "descricao": "",
+      "destaque": false,
+      "capa": "",
+      "midias": [
+        {
+          "tipo": "imagem",
+          "src": "trabalhos/post-de-mensagens-my0hqznu-1.png",
+          "nome": "MSG (1)"
+        }
+      ]
+    },
+    {
       "id": "identidade-samidigii",
       "titulo": "Identidade visual SAMIDIGII",
       "categoria": "Identidade visual",
